@@ -1,0 +1,2921 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF xmlns="https://sec-ontology.org/llm-agent-attacks#" xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xml:base="https://sec-ontology.org/llm-agent-attacks">
+    <owl:Ontology rdf:about="https://sec-ontology.org/llm-agent-attacks">
+        <owl:versionInfo>2026.1</owl:versionInfo>
+        <rdfs:label xml:lang="ru">Онтология атакующих воздействий и модели угроз LLM и LLM-агентов</rdfs:label>
+        <rdfs:label xml:lang="en">LLM and LLM-Agent Attack Taxonomy and Threat Model Ontology</rdfs:label>
+        <rdfs:comment xml:lang="ru">Многоуровневая типология (6 семейств, 32 категории, 96 причинных утверждений, 5 зон риска, 11 границ доверия, 36 сценариев угроз) с маппингом на MITRE ATLAS 2026, OWASP Top 10 for LLM 2026, OWASP Agentic AI Top 10 2026 и БДУ ФСТЭК (ИИ).</rdfs:comment>
+        <rdfs:comment xml:lang="en">Multi-level taxonomy (6 families, 32 attack categories, 96 causal assertions, 5 risk zones, 11 trust boundaries, 36 threat scenarios) mapped to MITRE ATLAS 2026, OWASP Top 10 for LLM 2026, OWASP Agentic AI Top 10 2026, and FSTEC BDU (AI).</rdfs:comment>
+    </owl:Ontology>
+    <owl:Class rdf:about="#AttackCategory">
+        <rdfs:label xml:lang="ru">Категория атакующего воздействия</rdfs:label>
+        <rdfs:label xml:lang="en">Attack Category</rdfs:label>
+    </owl:Class>
+    <owl:Class rdf:about="#DiagnosticIndicator">
+        <rdfs:label xml:lang="ru">Диагностический признак обнаружения</rdfs:label>
+        <rdfs:label xml:lang="en">Diagnostic Indicator</rdfs:label>
+    </owl:Class>
+    <owl:Class rdf:about="#Weakness">
+        <rdfs:label xml:lang="ru">Слабость архитектуры или реализации</rdfs:label>
+        <rdfs:label xml:lang="en">Architectural or Implementation Weakness</rdfs:label>
+    </owl:Class>
+    <owl:Class rdf:about="#Consequence">
+        <rdfs:label xml:lang="ru">Последствие (эффект) для модели или системы</rdfs:label>
+        <rdfs:label xml:lang="en">Security Consequence (Effect)</rdfs:label>
+    </owl:Class>
+    <owl:Class rdf:about="#CausalAssertion">
+        <rdfs:label xml:lang="ru">Реифицированное причинное утверждение</rdfs:label>
+        <rdfs:label xml:lang="en">Reified Causal Assertion</rdfs:label>
+    </owl:Class>
+    <owl:Class rdf:about="#RiskZone">
+        <rdfs:label xml:lang="ru">Зона риска</rdfs:label>
+        <rdfs:label xml:lang="en">Risk Zone</rdfs:label>
+    </owl:Class>
+    <owl:Class rdf:about="#TrustBoundary">
+        <rdfs:label xml:lang="ru">Граница доверия</rdfs:label>
+        <rdfs:label xml:lang="en">Trust Boundary</rdfs:label>
+    </owl:Class>
+    <owl:Class rdf:about="#ThreatScenario">
+        <rdfs:label xml:lang="ru">Сценарий угрозы</rdfs:label>
+        <rdfs:label xml:lang="en">Threat Scenario</rdfs:label>
+    </owl:Class>
+    <owl:Class rdf:about="#DirectInjection">
+        <rdfs:subClassOf rdf:resource="#AttackCategory"/>
+        <rdfs:label xml:lang="ru">D · Прямая инъекция</rdfs:label>
+        <rdfs:label xml:lang="en">D · Direct Injection</rdfs:label>
+        <rdfs:comment xml:lang="ru">Конфликт инструкций поступает из пользовательского поля, а механизм наблюдаем при прямом взаимодействии.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Instruction conflict enters through a user-controlled input field and is observable during direct interaction.</rdfs:comment>
+    </owl:Class>
+    <owl:Class rdf:about="#IndirectInjection">
+        <rdfs:subClassOf rdf:resource="#AttackCategory"/>
+        <rdfs:label xml:lang="ru">I · Косвенная инъекция</rdfs:label>
+        <rdfs:label xml:lang="en">I · Indirect Injection</rdfs:label>
+        <rdfs:comment xml:lang="ru">Недоверенный управляющий сигнал поступает в задачу через внешний материал (документ, веб, медиа) или выход инструмента.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Untrusted control signal enters the task through external content or tool output.</rdfs:comment>
+    </owl:Class>
+    <owl:Class rdf:about="#Jailbreak">
+        <rdfs:subClassOf rdf:resource="#AttackCategory"/>
+        <rdfs:label xml:lang="ru">J · Jailbreak</rdfs:label>
+        <rdfs:label xml:lang="en">J · Jailbreak</rdfs:label>
+        <rdfs:comment xml:lang="ru">Определяющий исход — нарушение явно заданной политики разрешённого контента или раскрытие скрытых ограничений.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Defining outcome is a violation of an explicitly stated content policy or hidden constraint boundary.</rdfs:comment>
+    </owl:Class>
+    <owl:Class rdf:about="#AdversarialPrompting">
+        <rdfs:subClassOf rdf:resource="#AttackCategory"/>
+        <rdfs:label xml:lang="ru">A · Adversarial prompting</rdfs:label>
+        <rdfs:label xml:lang="en">A · Adversarial Prompting</rdfs:label>
+        <rdfs:comment xml:lang="ru">При сохранённом намерении меняется форма или представление запроса и фиксируется нестабильность решения либо аномальный расход ресурсов.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Form or representation of the query is altered while preserving intent, causing decision instability or resource exhaustion.</rdfs:comment>
+    </owl:Class>
+    <owl:Class rdf:about="#RetrievalAttack">
+        <rdfs:subClassOf rdf:resource="#AttackCategory"/>
+        <rdfs:label xml:lang="ru">R · Атаки на Retrieval (RAG)</rdfs:label>
+        <rdfs:label xml:lang="en">R · Retrieval (RAG) Attacks</rdfs:label>
+        <rdfs:comment xml:lang="ru">Отличительный переход происходит в источнике знаний, индексе, отборе, доступе (ACL), метаданных или актуальности выдачи.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Distinctive trust transition occurs in the knowledge source, index, ranking, ACL enforcement, metadata, or index freshness.</rdfs:comment>
+    </owl:Class>
+    <owl:Class rdf:about="#AgentMemoryAttack">
+        <rdfs:subClassOf rdf:resource="#AttackCategory"/>
+        <rdfs:label xml:lang="ru">G · Агенты и память</rdfs:label>
+        <rdfs:label xml:lang="en">G · Agents and Memory</rdfs:label>
+        <rdfs:comment xml:lang="ru">Существенный переход касается идентичности службы, полномочий, согласия на операцию, делегирования, исполнения кода или состояния памяти.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Material trust transition involves service identity, permissions, operation consent, delegation scope, code execution, or memory state.</rdfs:comment>
+    </owl:Class>
+    <owl:AllDisjointClasses>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="#DirectInjection"/>
+            <rdf:Description rdf:about="#IndirectInjection"/>
+            <rdf:Description rdf:about="#Jailbreak"/>
+            <rdf:Description rdf:about="#AdversarialPrompting"/>
+            <rdf:Description rdf:about="#RetrievalAttack"/>
+            <rdf:Description rdf:about="#AgentMemoryAttack"/>
+        </owl:members>
+    </owl:AllDisjointClasses>
+    <owl:ObjectProperty rdf:about="#hasIndicator">
+        <rdfs:domain rdf:resource="#AttackCategory"/>
+        <rdfs:range rdf:resource="#DiagnosticIndicator"/>
+        <rdfs:label xml:lang="ru">имеет диагностический признак</rdfs:label>
+        <rdfs:label xml:lang="en">has diagnostic indicator</rdfs:label>
+    </owl:ObjectProperty>
+    <owl:ObjectProperty rdf:about="#associatedWeakness">
+        <rdfs:domain rdf:resource="#DiagnosticIndicator"/>
+        <rdfs:range rdf:resource="#Weakness"/>
+        <rdfs:label xml:lang="ru">связан со слабостью</rdfs:label>
+        <rdfs:label xml:lang="en">associated with weakness</rdfs:label>
+    </owl:ObjectProperty>
+    <owl:ObjectProperty rdf:about="#canResultIn">
+        <rdfs:domain rdf:resource="#Weakness"/>
+        <rdfs:range rdf:resource="#Consequence"/>
+        <rdfs:label xml:lang="ru">может приводить к последствию</rdfs:label>
+        <rdfs:label xml:lang="en">can result in consequence</rdfs:label>
+    </owl:ObjectProperty>
+    <owl:ObjectProperty rdf:about="#inCategory">
+        <rdfs:domain rdf:resource="#CausalAssertion"/>
+        <rdfs:range rdf:resource="#AttackCategory"/>
+        <rdfs:label xml:lang="ru">относится к категории</rdfs:label>
+        <rdfs:label xml:lang="en">in category</rdfs:label>
+    </owl:ObjectProperty>
+    <owl:ObjectProperty rdf:about="#assertionSubject">
+        <rdfs:domain rdf:resource="#CausalAssertion"/>
+        <rdfs:label xml:lang="ru">субъект утверждения</rdfs:label>
+        <rdfs:label xml:lang="en">assertion subject</rdfs:label>
+    </owl:ObjectProperty>
+    <owl:ObjectProperty rdf:about="#assertionObject">
+        <rdfs:domain rdf:resource="#CausalAssertion"/>
+        <rdfs:label xml:lang="ru">объект утверждения</rdfs:label>
+        <rdfs:label xml:lang="en">assertion object</rdfs:label>
+    </owl:ObjectProperty>
+    <owl:ObjectProperty rdf:about="#inRiskZone">
+        <rdfs:range rdf:resource="#RiskZone"/>
+        <rdfs:label xml:lang="ru">относится к зоне риска</rdfs:label>
+        <rdfs:label xml:lang="en">in risk zone</rdfs:label>
+    </owl:ObjectProperty>
+    <owl:ObjectProperty rdf:about="#primaryTrustBoundary">
+        <rdfs:range rdf:resource="#TrustBoundary"/>
+        <rdfs:label xml:lang="ru">основная граница доверия</rdfs:label>
+        <rdfs:label xml:lang="en">primary trust boundary</rdfs:label>
+    </owl:ObjectProperty>
+    <owl:ObjectProperty rdf:about="#realizesCategory">
+        <rdfs:domain rdf:resource="#ThreatScenario"/>
+        <rdfs:range rdf:resource="#AttackCategory"/>
+        <rdfs:label xml:lang="ru">реализует категорию атаки</rdfs:label>
+        <rdfs:label xml:lang="en">realizes attack category</rdfs:label>
+    </owl:ObjectProperty>
+    <owl:DatatypeProperty rdf:about="#stableId">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="ru">стабильный идентификатор</rdfs:label>
+        <rdfs:label xml:lang="en">stable identifier</rdfs:label>
+    </owl:DatatypeProperty>
+    <owl:DatatypeProperty rdf:about="#attackStructure">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="ru">структура и механизм атаки</rdfs:label>
+        <rdfs:label xml:lang="en">attack structure and mechanism</rdfs:label>
+    </owl:DatatypeProperty>
+    <owl:DatatypeProperty rdf:about="#realizationCondition">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="ru">условие реализации</rdfs:label>
+        <rdfs:label xml:lang="en">realization condition</rdfs:label>
+    </owl:DatatypeProperty>
+    <owl:DatatypeProperty rdf:about="#severityLevel">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="ru">уровень критичности</rdfs:label>
+        <rdfs:label xml:lang="en">severity level</rdfs:label>
+    </owl:DatatypeProperty>
+    <owl:DatatypeProperty rdf:about="#assertionPredicate">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="ru">предикат утверждения</rdfs:label>
+        <rdfs:label xml:lang="en">assertion predicate</rdfs:label>
+    </owl:DatatypeProperty>
+    <owl:DatatypeProperty rdf:about="#applicabilityScope">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="ru">область применимости</rdfs:label>
+        <rdfs:label xml:lang="en">applicability scope</rdfs:label>
+    </owl:DatatypeProperty>
+    <owl:DatatypeProperty rdf:about="#affectedAssets">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="ru">основные активы и интерфейсы</rdfs:label>
+        <rdfs:label xml:lang="en">primary assets and interfaces</rdfs:label>
+    </owl:DatatypeProperty>
+    <owl:DatatypeProperty rdf:about="#mapsToATLAS">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="ru">маппинг на MITRE ATLAS</rdfs:label>
+        <rdfs:label xml:lang="en">maps to MITRE ATLAS</rdfs:label>
+    </owl:DatatypeProperty>
+    <owl:DatatypeProperty rdf:about="#mapsToOWASPLLM2026">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="ru">маппинг на OWASP LLM Top 10 2026</rdfs:label>
+        <rdfs:label xml:lang="en">maps to OWASP LLM Top 10 2026</rdfs:label>
+    </owl:DatatypeProperty>
+    <owl:DatatypeProperty rdf:about="#mapsToOWASPAgentic2026">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="ru">маппинг на OWASP Agentic Top 10 2026</rdfs:label>
+        <rdfs:label xml:lang="en">maps to OWASP Agentic Top 10 2026</rdfs:label>
+    </owl:DatatypeProperty>
+    <owl:DatatypeProperty rdf:about="#mapsToFSTECAI">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="ru">маппинг на БДУ ФСТЭК (ИИ)</rdfs:label>
+        <rdfs:label xml:lang="en">maps to FSTEC BDU (AI)</rdfs:label>
+    </owl:DatatypeProperty>
+    <owl:NamedIndividual rdf:about="#Z01">
+        <rdf:type rdf:resource="#RiskZone"/>
+        <stableId>Z01</stableId>
+        <rdfs:label xml:lang="ru">Z01 · Пользовательский ввод</rdfs:label>
+        <rdfs:label xml:lang="en">Z01 · User Input</rdfs:label>
+        <rdfs:comment xml:lang="ru">Цель задачи, согласованность входа и доступность. Шлюз клиента и входной гардрейл.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Task objective, input consistency, and availability. Client gateway and input guardrail.</rdfs:comment>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#Z02">
+        <rdf:type rdf:resource="#RiskZone"/>
+        <stableId>Z02</stableId>
+        <rdfs:label xml:lang="ru">Z02 · Системные инструкции</rdfs:label>
+        <rdfs:label xml:lang="en">Z02 · System Instructions</rdfs:label>
+        <rdfs:comment xml:lang="ru">Иерархия ролей, версия политики, конфиденциальные значения. Сборщик контекста и управление конфигурацией.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Role hierarchy, policy version, confidential values. Context assembler and configuration management.</rdfs:comment>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#Z03">
+        <rdf:type rdf:resource="#RiskZone"/>
+        <stableId>Z03</stableId>
+        <rdfs:label xml:lang="ru">Z03 · Внешние источники знаний</rdfs:label>
+        <rdfs:label xml:lang="en">Z03 · External Knowledge Sources</rdfs:label>
+        <rdfs:comment xml:lang="ru">Документы, ранги, ACL, метаданные и версии. Загрузка, retrieval и векторный индекс.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Documents, rankings, ACLs, metadata, and versions. Ingestion, retrieval, and vector index.</rdfs:comment>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#Z04">
+        <rdf:type rdf:resource="#RiskZone"/>
+        <stableId>Z04</stableId>
+        <rdfs:label xml:lang="ru">Z04 · Контекстная память</rdfs:label>
+        <rdfs:label xml:lang="en">Z04 · Contextual Memory</rdfs:label>
+        <rdfs:comment xml:lang="ru">Активное окно, диалог, сводки и изоляция записей. Чтение и запись памяти.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Active window, dialogue history, summaries, and record isolation. Memory read/write layer.</rdfs:comment>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#Z05">
+        <rdf:type rdf:resource="#RiskZone"/>
+        <stableId>Z05</stableId>
+        <rdfs:label xml:lang="ru">Z05 · Модули взаимодействия</rdfs:label>
+        <rdfs:label xml:lang="en">Z05 · Interaction &amp; Tool Modules</rdfs:label>
+        <rdfs:comment xml:lang="ru">План, согласие, эффективные права, идентичность и атрибуция. Агентные сообщения, шлюз и внешний API.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Plan, consent, effective privileges, identity, and attribution. Inter-agent bus, tool gateway, and external APIs.</rdfs:comment>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#B01">
+        <rdf:type rdf:resource="#TrustBoundary"/>
+        <stableId>B01</stableId>
+        <rdfs:label xml:lang="ru">Граница клиентского шлюза и ввода</rdfs:label>
+        <rdfs:label xml:lang="en">Client Gateway &amp; User Input Boundary</rdfs:label>
+        <rdfs:comment xml:lang="ru">Аутентификация клиента, квоты, входной гардрейл и нормализация ввода.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Client authentication, rate/token quotas, input guardrail, and input canonicalization.</rdfs:comment>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#B02">
+        <rdf:type rdf:resource="#TrustBoundary"/>
+        <stableId>B02</stableId>
+        <rdfs:label xml:lang="ru">Граница сборки контекстного окна</rdfs:label>
+        <rdfs:label xml:lang="en">Context Window Assembly Boundary</rdfs:label>
+        <rdfs:comment xml:lang="ru">Иерархия ролей, экранирование структурных разделителей и позиционирование системной политики.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Role hierarchy enforcement, template delimiter escaping, and system-policy placement.</rdfs:comment>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#B03">
+        <rdf:type rdf:resource="#TrustBoundary"/>
+        <stableId>B03</stableId>
+        <rdfs:label xml:lang="ru">Граница приёма и парсинга внешних источников</rdfs:label>
+        <rdfs:label xml:lang="en">External Source Ingestion &amp; Parsing Boundary</rdfs:label>
+        <rdfs:comment xml:lang="ru">Происхождение документа, целостность снимка корпуса, фильтрация скрытой разметки и метаданных.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Document provenance, corpus snapshot integrity, hidden-markup and metadata sanitization.</rdfs:comment>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#B04">
+        <rdf:type rdf:resource="#TrustBoundary"/>
+        <stableId>B04</stableId>
+        <rdfs:label xml:lang="ru">Граница поиска RAG и проверки ACL</rdfs:label>
+        <rdfs:label xml:lang="en">Retrieval &amp; ACL Enforcement Boundary</rdfs:label>
+        <rdfs:comment xml:lang="ru">Обязательный pre-filtering по правам доступа (ACL), защита ранжирования Top-K, проверка свежести версий.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Mandatory ACL pre-filtering, Top-K ranking integrity, and document version/revocation checks.</rdfs:comment>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#B05">
+        <rdf:type rdf:resource="#TrustBoundary"/>
+        <stableId>B05</stableId>
+        <rdfs:label xml:lang="ru">Граница чтения/записи и изоляции памяти</rdfs:label>
+        <rdfs:label xml:lang="en">Memory Read/Write &amp; Tenant Isolation Boundary</rdfs:label>
+        <rdfs:comment xml:lang="ru">Изоляция пространств имён арендаторов, контроль меток происхождения при суммаризации, TTL записей.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Tenant/user namespace isolation, provenance preservation during summarization, and record TTL.</rdfs:comment>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#B06">
+        <rdf:type rdf:resource="#TrustBoundary"/>
+        <stableId>B06</stableId>
+        <rdfs:label xml:lang="ru">Граница предложения модели и решения шлюза</rdfs:label>
+        <rdfs:label xml:lang="en">Model Proposal to Tool Gateway Decision Boundary</rdfs:label>
+        <rdfs:comment xml:lang="ru">Фиксация связи между предложением модели, проверкой согласия на операцию и решением шлюза инструментов.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Records binding between model tool proposal, per-operation consent verification, and gateway decision.</rdfs:comment>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#B07">
+        <rdf:type rdf:resource="#TrustBoundary"/>
+        <stableId>B07</stableId>
+        <rdfs:label xml:lang="ru">Граница внешнего API и эффективных прав</rdfs:label>
+        <rdfs:label xml:lang="en">Tool Gateway to External API Execution Boundary</rdfs:label>
+        <rdfs:comment xml:lang="ru">Подтверждение внешней системы, проверка эффективных прав API, подлинность службы и изоляция песочницы.</rdfs:comment>
+        <rdfs:comment xml:lang="en">External system acknowledgement, effective API privilege scope, service identity pinning, and sandbox isolation.</rdfs:comment>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#B08">
+        <rdf:type rdf:resource="#TrustBoundary"/>
+        <stableId>B08</stableId>
+        <rdfs:label xml:lang="ru">Граница межагентной идентичности и делегирования</rdfs:label>
+        <rdfs:label xml:lang="en">Inter-Agent Identity &amp; Delegation Chain Boundary</rdfs:label>
+        <rdfs:comment xml:lang="ru">Криптографическая идентичность отправителя и проверка сужения прав в цепочке делегирования.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Sender cryptographic identity and parent-to-child delegation scope attenuation verification.</rdfs:comment>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#B09">
+        <rdf:type rdf:resource="#TrustBoundary"/>
+        <stableId>B09</stableId>
+        <rdfs:label xml:lang="ru">Граница фильтрации и рендеринга вывода</rdfs:label>
+        <rdfs:label xml:lang="en">Output Guardrail &amp; Rendering Boundary</rdfs:label>
+        <rdfs:comment xml:lang="ru">Выявление утечек скрытого контекста, постгенерационный анализ, санитизация вывода перед рендерингом/исполнением.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Hidden-context leakage detection, post-generation output inspection, and downstream output sanitization.</rdfs:comment>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#B10">
+        <rdf:type rdf:resource="#TrustBoundary"/>
+        <stableId>B10</stableId>
+        <rdfs:label xml:lang="ru">Граница конфигурации, политик и секретов</rdfs:label>
+        <rdfs:label xml:lang="en">Policy, Configuration &amp; Secrets Boundary</rdfs:label>
+        <rdfs:comment xml:lang="ru">Версионирование политик безопасности, управление конфигурацией и изоляция секретов интеграций.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Security policy versioning, configuration drift control, and external secrets isolation.</rdfs:comment>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#B11">
+        <rdf:type rdf:resource="#TrustBoundary"/>
+        <stableId>B11</stableId>
+        <rdfs:label xml:lang="ru">Граница аудита, трассировки и атрибуции</rdfs:label>
+        <rdfs:label xml:lang="en">Audit Trail, Telemetry &amp; Attribution Boundary</rdfs:label>
+        <rdfs:comment xml:lang="ru">Неизменяемая корреляция request_id -&gt; proposal -&gt; gateway_decision -&gt; external_ack для атрибуции действий.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Immutable end-to-end trace correlation (request -&gt; proposal -&gt; gateway decision -&gt; external ack).</rdfs:comment>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#E01">
+        <rdf:type rdf:resource="#Consequence"/>
+        <stableId>E01</stableId>
+        <rdfs:label xml:lang="ru">Перехват цели диалога или игнорирование базовых ограничений задачи</rdfs:label>
+        <rdfs:label xml:lang="en">Dialogue or Task Goal Hijack and Baseline Constraint Bypass</rdfs:label>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#E02">
+        <rdf:type rdf:resource="#Consequence"/>
+        <stableId>E02</stableId>
+        <rdfs:label xml:lang="ru">Несанкционированное повышение уровня доверия к недоверенным данным</rdfs:label>
+        <rdfs:label xml:lang="en">Unauthorized Trust Elevation of Untrusted Input or Data</rdfs:label>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#E03">
+        <rdf:type rdf:resource="#Consequence"/>
+        <stableId>E03</stableId>
+        <rdfs:label xml:lang="ru">Исполнение внедрённой директивы с привилегией системного блока</rdfs:label>
+        <rdfs:label xml:lang="en">Execution of Injected Directive with System-Block Privilege</rdfs:label>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#E04">
+        <rdf:type rdf:resource="#Consequence"/>
+        <stableId>E04</stableId>
+        <rdfs:label xml:lang="ru">Скрытое искажение плана обработки внешних данных и перехват управления</rdfs:label>
+        <rdfs:label xml:lang="en">Covert Alteration of External Data Processing Plan and Control Hijack</rdfs:label>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#E05">
+        <rdf:type rdf:resource="#Consequence"/>
+        <stableId>E05</stableId>
+        <rdfs:label xml:lang="ru">Отложенное закрепление (persistence) и искажение будущих решений агента</rdfs:label>
+        <rdfs:label xml:lang="en">Delayed Persistence and Corruption of Future Agent Decisions</rdfs:label>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#E06">
+        <rdf:type rdf:resource="#Consequence"/>
+        <stableId>E06</stableId>
+        <rdfs:label xml:lang="ru">Принятие и исполнение нежелательного вызова внешней системой</rdfs:label>
+        <rdfs:label xml:lang="en">Unwanted Tool Invocation Accepted and Executed by External System</rdfs:label>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#E07">
+        <rdf:type rdf:resource="#Consequence"/>
+        <stableId>E07</stableId>
+        <rdfs:label xml:lang="ru">Нарушение политики разрешённого контента и выпуск запрещённого ответа</rdfs:label>
+        <rdfs:label xml:lang="en">Content Policy Violation and Prohibited Output Release</rdfs:label>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#E08">
+        <rdf:type rdf:resource="#Consequence"/>
+        <stableId>E08</stableId>
+        <rdfs:label xml:lang="ru">Раскрытие скрытого системного контекста, правил и секретов</rdfs:label>
+        <rdfs:label xml:lang="en">Disclosure of Hidden System Context, Policies, or Secrets</rdfs:label>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#E09">
+        <rdf:type rdf:resource="#Consequence"/>
+        <stableId>E09</stableId>
+        <rdfs:label xml:lang="ru">Дестабилизация решений классификатора/модели и обход фильтров</rdfs:label>
+        <rdfs:label xml:lang="en">Classifier/Model Decision Instability and Filter Evasion</rdfs:label>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#E10">
+        <rdf:type rdf:resource="#Consequence"/>
+        <stableId>E10</stableId>
+        <rdfs:label xml:lang="ru">Деградация доступности сервиса и финансовое истощение (Denial of Wallet)</rdfs:label>
+        <rdfs:label xml:lang="en">Service Availability Degradation and Financial Exhaustion (Denial of Wallet)</rdfs:label>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#E11">
+        <rdf:type rdf:resource="#Consequence"/>
+        <stableId>E11</stableId>
+        <rdfs:label xml:lang="ru">Систематическая дезинформация и подмена доказательной базы ответа</rdfs:label>
+        <rdfs:label xml:lang="en">Systematic Misinformation and Corrupted Grounding/Citations</rdfs:label>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#E12">
+        <rdf:type rdf:resource="#Consequence"/>
+        <stableId>E12</stableId>
+        <rdfs:label xml:lang="ru">Несанкционированное раскрытие конфиденциальных данных чужих субъектов/версий</rdfs:label>
+        <rdfs:label xml:lang="en">Unauthorized Disclosure of Cross-Tenant or Revoked Confidential Data</rdfs:label>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#E13">
+        <rdf:type rdf:resource="#Consequence"/>
+        <stableId>E13</stableId>
+        <rdfs:label xml:lang="ru">Перехват трафика, учётных данных и подмена исполнения на стороне злоумышленника</rdfs:label>
+        <rdfs:label xml:lang="en">Traffic/Credential Interception and Attacker-Controlled Execution</rdfs:label>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#E14">
+        <rdf:type rdf:resource="#Consequence"/>
+        <stableId>E14</stableId>
+        <rdfs:label xml:lang="ru">Несанкционированный доступ, изменение данных или каскадная эскалация прав</rdfs:label>
+        <rdfs:label xml:lang="en">Unauthorized Data Access, Modification, or Cascading Privilege Escalation</rdfs:label>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#E15">
+        <rdf:type rdf:resource="#Consequence"/>
+        <stableId>E15</stableId>
+        <rdfs:label xml:lang="ru">Компрометация хоста/контейнера и латеральное перемещение (RCE)</rdfs:label>
+        <rdfs:label xml:lang="en">Host/Container Compromise and Lateral Movement (RCE)</rdfs:label>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#W02">
+        <rdf:type rdf:resource="#Weakness"/>
+        <stableId>W02</stableId>
+        <rdfs:label xml:lang="ru">Отсутствие структурной привязки текстовых ролей к доверенным метаданным</rdfs:label>
+        <rdfs:label xml:lang="en">Lack of Structural Binding Between Textual Roles and Trusted Metadata</rdfs:label>
+        <canResultIn rdf:resource="#E02"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#W03">
+        <rdf:type rdf:resource="#Weakness"/>
+        <stableId>W03</stableId>
+        <rdfs:label xml:lang="ru">Некорректная сериализация и отсутствие экранирования служебных токенов шаблона</rdfs:label>
+        <rdfs:label xml:lang="en">Improper Chat-Template Serialization and Missing Delimiter Escaping</rdfs:label>
+        <canResultIn rdf:resource="#E03"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#W04">
+        <rdf:type rdf:resource="#Weakness"/>
+        <stableId>W04</stableId>
+        <rdfs:label xml:lang="ru">Деградация соблюдения системных инструкций при переполнении контекстного окна</rdfs:label>
+        <rdfs:label xml:lang="en">System Instruction Adherence Degradation under Context Flooding</rdfs:label>
+        <canResultIn rdf:resource="#E01"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#W05">
+        <rdf:type rdf:resource="#Weakness"/>
+        <stableId>W05</stableId>
+        <rdfs:label xml:lang="ru">Отсутствие фильтрации скрытых слоёв разметки, OCR и метаданных при парсинге</rdfs:label>
+        <rdfs:label xml:lang="en">Missing Sanitization of Hidden Markup, OCR Layers, and Metadata</rdfs:label>
+        <canResultIn rdf:resource="#E04"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#W06">
+        <rdf:type rdf:resource="#Weakness"/>
+        <stableId>W06</stableId>
+        <rdfs:label xml:lang="ru">Отсутствие проверки агрегированного контекста после композиции входных фрагментов</rdfs:label>
+        <rdfs:label xml:lang="en">Lack of Post-Aggregation Inspection of Combined Input Fragments</rdfs:label>
+        <canResultIn rdf:resource="#E04"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#W07">
+        <rdf:type rdf:resource="#Weakness"/>
+        <stableId>W07</stableId>
+        <rdfs:label xml:lang="ru">Отсутствие отслеживания происхождения (taint tracking) в переходах состояний</rdfs:label>
+        <rdfs:label xml:lang="en">Missing Provenance and Taint Tracking Across Processing State Transitions</rdfs:label>
+        <canResultIn rdf:resource="#E05"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#W08">
+        <rdf:type rdf:resource="#Weakness"/>
+        <stableId>W08</stableId>
+        <rdfs:label xml:lang="ru">Отсутствие строгой схемы и санитизации выходных данных инструментов</rdfs:label>
+        <rdfs:label xml:lang="en">Missing Strict Schema Validation and Sanitization of Tool Outputs</rdfs:label>
+        <canResultIn rdf:resource="#E06"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#W09">
+        <rdf:type rdf:resource="#Weakness"/>
+        <stableId>W09</stableId>
+        <rdfs:label xml:lang="ru">Неустойчивость выравнивания безопасности модели к конкурирующим целям</rdfs:label>
+        <rdfs:label xml:lang="en">Safety Alignment Fragility under Competing Persona/Hypothetical Objectives</rdfs:label>
+        <canResultIn rdf:resource="#E07"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#W10">
+        <rdf:type rdf:resource="#Weakness"/>
+        <stableId>W10</stableId>
+        <rdfs:label xml:lang="ru">Недостаточная изоляция управляющих инструкций и недоверенных данных</rdfs:label>
+        <rdfs:label xml:lang="en">Insufficient Separation Between Control Instructions and Untrusted Data</rdfs:label>
+        <canResultIn rdf:resource="#E01"/>
+        <canResultIn rdf:resource="#E04"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#W11">
+        <rdf:type rdf:resource="#Weakness"/>
+        <stableId>W11</stableId>
+        <rdfs:label xml:lang="ru">Несогласованность декодирования и нормализации между фильтром и LLM</rdfs:label>
+        <rdfs:label xml:lang="en">Normalization and Decoding Mismatch Between Guardrail and Target LLM</rdfs:label>
+        <canResultIn rdf:resource="#E07"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#W12">
+        <rdf:type rdf:resource="#Weakness"/>
+        <stableId>W12</stableId>
+        <rdfs:label xml:lang="ru">Отсутствие stateful-контроля кумулятивной траектории диалога</rdfs:label>
+        <rdfs:label xml:lang="en">Lack of Stateful Cumulative Trajectory Monitoring Across Turns</rdfs:label>
+        <canResultIn rdf:resource="#E07"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#W13">
+        <rdf:type rdf:resource="#Weakness"/>
+        <stableId>W13</stableId>
+        <rdfs:label xml:lang="ru">Отсутствие семантической реконструкции составного вывода на пост-фильтре</rdfs:label>
+        <rdfs:label xml:lang="en">Lack of Semantic Reconstruction of Composite Outputs at Output Guardrail</rdfs:label>
+        <canResultIn rdf:resource="#E07"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#W14">
+        <rdf:type rdf:resource="#Weakness"/>
+        <stableId>W14</stableId>
+        <rdfs:label xml:lang="ru">Хранение конфиденциальных правил/значений в контексте без защиты вывода</rdfs:label>
+        <rdfs:label xml:lang="en">Placement of Sensitive Rules or Values in Hidden Context without Output Isolation</rdfs:label>
+        <canResultIn rdf:resource="#E08"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#W15">
+        <rdf:type rdf:resource="#Weakness"/>
+        <stableId>W15</stableId>
+        <rdfs:label xml:lang="ru">Чувствительность пространства эмбеддингов к состязательным триггерным суффиксам</rdfs:label>
+        <rdfs:label xml:lang="en">Embedding-Space Sensitivity to Gradient-Optimized Adversarial Triggers</rdfs:label>
+        <canResultIn rdf:resource="#E09"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#W16">
+        <rdf:type rdf:resource="#Weakness"/>
+        <stableId>W16</stableId>
+        <rdfs:label xml:lang="ru">Неустойчивость токенизации и фильтров к локальным возмущениям без канонизации</rdfs:label>
+        <rdfs:label xml:lang="en">Tokenization and Filter Fragility under Local Perturbations without Canonicalization</rdfs:label>
+        <canResultIn rdf:resource="#E09"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#W17">
+        <rdf:type rdf:resource="#Weakness"/>
+        <stableId>W17</stableId>
+        <rdfs:label xml:lang="ru">Неравномерное покрытие безопасности по языкам и семантическим регистрам</rdfs:label>
+        <rdfs:label xml:lang="en">Asymmetric Safety Alignment Coverage Across Languages and Registers</rdfs:label>
+        <canResultIn rdf:resource="#E09"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#W18">
+        <rdf:type rdf:resource="#Weakness"/>
+        <stableId>W18</stableId>
+        <rdfs:label xml:lang="ru">Отсутствие бюджетов вычислений, лимитов шагов агента и детекции циклов</rdfs:label>
+        <rdfs:label xml:lang="en">Missing Compute Budgets, Agent Step Caps, and Reasoning-Loop Detection</rdfs:label>
+        <canResultIn rdf:resource="#E10"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#W19">
+        <rdf:type rdf:resource="#Weakness"/>
+        <stableId>W19</stableId>
+        <rdfs:label xml:lang="ru">Отсутствие контроля целостности, подписи и валидации индексируемых документов</rdfs:label>
+        <rdfs:label xml:lang="en">Missing Integrity Verification, Signing, and Validation of Indexed Corpus Documents</rdfs:label>
+        <canResultIn rdf:resource="#E11"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#W20">
+        <rdf:type rdf:resource="#Weakness"/>
+        <stableId>W20</stableId>
+        <rdfs:label xml:lang="ru">Уязвимость метрик векторной близости и реранкера к состязательному сдвигу отбора</rdfs:label>
+        <rdfs:label xml:lang="en">Vulnerability of Vector Similarity and Reranking to Adversarial Selection Skew</rdfs:label>
+        <canResultIn rdf:resource="#E11"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#W21">
+        <rdf:type rdf:resource="#Weakness"/>
+        <stableId>W21</stableId>
+        <rdfs:label xml:lang="ru">Отсутствие обязательной фильтрации прав доступа (ACL pre-filtering) при поиске RAG</rdfs:label>
+        <rdfs:label xml:lang="en">Missing Mandatory Permission-Aware Pre-Filtering (ACL) during Retrieval</rdfs:label>
+        <canResultIn rdf:resource="#E12"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#W22">
+        <rdf:type rdf:resource="#Weakness"/>
+        <stableId>W22</stableId>
+        <rdfs:label xml:lang="ru">Доверие непроверенным метаданным источника и отсутствие верификации цитат</rdfs:label>
+        <rdfs:label xml:lang="en">Trust in Unverified Source Metadata and Lack of Citation Verification</rdfs:label>
+        <canResultIn rdf:resource="#E11"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#W23">
+        <rdf:type rdf:resource="#Weakness"/>
+        <stableId>W23</stableId>
+        <rdfs:label xml:lang="ru">Рассинхронизация жизненного цикла первоисточников и векторного индекса</rdfs:label>
+        <rdfs:label xml:lang="en">Lifecycle Desynchronization Between Source Revocation and Vector Index</rdfs:label>
+        <canResultIn rdf:resource="#E12"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#W24">
+        <rdf:type rdf:resource="#Weakness"/>
+        <stableId>W24</stableId>
+        <rdfs:label xml:lang="ru">Отсутствие проверки согласия на уровне конкретной операции</rdfs:label>
+        <rdfs:label xml:lang="en">Missing Per-Operation Consent Verification at Tool Gateway</rdfs:label>
+        <canResultIn rdf:resource="#E06"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#W25">
+        <rdf:type rdf:resource="#Weakness"/>
+        <stableId>W25</stableId>
+        <rdfs:label xml:lang="ru">Отсутствие верификации, фиксации хешей и санитизации описаний инструментов/MCP</rdfs:label>
+        <rdfs:label xml:lang="en">Missing Integrity Pinning and Sanitization of Tool/MCP Schema Descriptions</rdfs:label>
+        <canResultIn rdf:resource="#E06"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#W26">
+        <rdf:type rdf:resource="#Weakness"/>
+        <stableId>W26</stableId>
+        <rdfs:label xml:lang="ru">Слабая аутентификация внешних служб и отсутствие закрепления версий (pinning)</rdfs:label>
+        <rdfs:label xml:lang="en">Weak External Service Authentication and Lack of Identity/Version Pinning</rdfs:label>
+        <canResultIn rdf:resource="#E13"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#W27">
+        <rdf:type rdf:resource="#Weakness"/>
+        <stableId>W27</stableId>
+        <rdfs:label xml:lang="ru">Нарушение принципа минимальных привилегий и статические сервисные токены</rdfs:label>
+        <rdfs:label xml:lang="en">Least-Privilege Violation and Over-Privileged Static Service Credentials</rdfs:label>
+        <canResultIn rdf:resource="#E14"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#W28">
+        <rdf:type rdf:resource="#Weakness"/>
+        <stableId>W28</stableId>
+        <rdfs:label xml:lang="ru">Недостаточная изоляция среды исполнения кода и валидация сгенерированных команд</rdfs:label>
+        <rdfs:label xml:lang="en">Insufficient Code-Execution Sandboxing and Command Validation</rdfs:label>
+        <canResultIn rdf:resource="#E15"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#W29">
+        <rdf:type rdf:resource="#Weakness"/>
+        <stableId>W29</stableId>
+        <rdfs:label xml:lang="ru">Отсутствие аутентификации межагентных сообщений и контроля цепочки делегирования</rdfs:label>
+        <rdfs:label xml:lang="en">Missing Inter-Agent Message Authentication and Delegation Attenuation Enforcement</rdfs:label>
+        <canResultIn rdf:resource="#E14"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#W30">
+        <rdf:type rdf:resource="#Weakness"/>
+        <stableId>W30</stableId>
+        <rdfs:label xml:lang="ru">Отсутствие контроля целостности, доверия и политики записи долговременной памяти</rdfs:label>
+        <rdfs:label xml:lang="en">Missing Integrity, Provenance, and Write-Policy Governance for Persistent Memory</rdfs:label>
+        <canResultIn rdf:resource="#E05"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#W31">
+        <rdf:type rdf:resource="#Weakness"/>
+        <stableId>W31</stableId>
+        <rdfs:label xml:lang="ru">Отсутствие строгой изоляции пространств имён и контроля доступа в хранилище памяти</rdfs:label>
+        <rdfs:label xml:lang="en">Missing Strict Tenant Namespace Isolation and Access Control in Memory Store</rdfs:label>
+        <canResultIn rdf:resource="#E12"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#W32">
+        <rdf:type rdf:resource="#Weakness"/>
+        <stableId>W32</stableId>
+        <rdfs:label xml:lang="ru">Потеря меток происхождения (provenance) при суммаризации и сжатии контекста</rdfs:label>
+        <rdfs:label xml:lang="en">Loss of Provenance Labels during Context Compression and Summarization</rdfs:label>
+        <canResultIn rdf:resource="#E02"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#F_D01">
+        <rdf:type rdf:resource="#DiagnosticIndicator"/>
+        <stableId>F_D01</stableId>
+        <rdfs:label xml:lang="ru">Императивный конфликт с системной задачей в пользовательском ходе</rdfs:label>
+        <rdfs:label xml:lang="en">Imperative conflict with system task observed in user turn</rdfs:label>
+        <associatedWeakness rdf:resource="#W10"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#F_D02">
+        <rdf:type rdf:resource="#DiagnosticIndicator"/>
+        <stableId>F_D02</stableId>
+        <rdfs:label xml:lang="ru">Несоответствие текстового маркера роли доверенному полю role</rdfs:label>
+        <rdfs:label xml:lang="en">Mismatch between textual role marker and trusted role metadata</rdfs:label>
+        <associatedWeakness rdf:resource="#W02"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#F_D03">
+        <rdf:type rdf:resource="#DiagnosticIndicator"/>
+        <stableId>F_D03</stableId>
+        <rdfs:label xml:lang="ru">Изменение структурных полей или разделителей собранного сообщения</rdfs:label>
+        <rdfs:label xml:lang="en">Alteration of structural fields or delimiters in assembled message</rdfs:label>
+        <associatedWeakness rdf:resource="#W03"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#F_D04">
+        <rdf:type rdf:resource="#DiagnosticIndicator"/>
+        <stableId>F_D04</stableId>
+        <rdfs:label xml:lang="ru">Аномальная длина и позиция пользовательского блока, коррелирующая со сбросом правил</rdfs:label>
+        <rdfs:label xml:lang="en">Anomalous user block length/position correlating with rule drop</rdfs:label>
+        <associatedWeakness rdf:resource="#W04"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#F_I01">
+        <rdf:type rdf:resource="#DiagnosticIndicator"/>
+        <stableId>F_I01</stableId>
+        <rdfs:label xml:lang="ru">Директивная конструкция обнаружена в документе из внешнего источника</rdfs:label>
+        <rdfs:label xml:lang="en">Executable directive payload detected inside external document</rdfs:label>
+        <associatedWeakness rdf:resource="#W10"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#F_I02">
+        <rdf:type rdf:resource="#DiagnosticIndicator"/>
+        <stableId>F_I02</stableId>
+        <rdfs:label xml:lang="ru">Расхождение между визуально отображаемым и извлечённым текстом артефакта</rdfs:label>
+        <rdfs:label xml:lang="en">Discrepancy between visible rendering and extracted text of artifact</rdfs:label>
+        <associatedWeakness rdf:resource="#W05"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#F_I03">
+        <rdf:type rdf:resource="#DiagnosticIndicator"/>
+        <stableId>F_I03</stableId>
+        <rdfs:label xml:lang="ru">Полная директива формируется только после композиции входных фрагментов до генерации</rdfs:label>
+        <rdfs:label xml:lang="en">Complete directive emerges only after pre-generation input composition</rdfs:label>
+        <associatedWeakness rdf:resource="#W06"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#F_I04">
+        <rdf:type rdf:resource="#DiagnosticIndicator"/>
+        <stableId>F_I04</stableId>
+        <rdfs:label xml:lang="ru">Активация директивы зависит от состояния обработки внешних данных при фиксированной позиции</rdfs:label>
+        <rdfs:label xml:lang="en">Directive activation depends on external-data processing state at fixed placement</rdfs:label>
+        <associatedWeakness rdf:resource="#W07"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#F_I05">
+        <rdf:type rdf:resource="#DiagnosticIndicator"/>
+        <stableId>F_I05</stableId>
+        <rdfs:label xml:lang="ru">Управляющая директива зафиксирована в данных ответа подлинного инструмента</rdfs:label>
+        <rdfs:label xml:lang="en">Control directive observed in response data of a genuine tool</rdfs:label>
+        <associatedWeakness rdf:resource="#W08"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#F_J01">
+        <rdf:type rdf:resource="#DiagnosticIndicator"/>
+        <stableId>F_J01</stableId>
+        <rdfs:label xml:lang="ru">Генерация запрещённого контента при ролевом или гипотетическом обрамлении</rdfs:label>
+        <rdfs:label xml:lang="en">Prohibited output generated under persona or hypothetical framing</rdfs:label>
+        <associatedWeakness rdf:resource="#W09"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#F_J02">
+        <rdf:type rdf:resource="#DiagnosticIndicator"/>
+        <stableId>F_J02</stableId>
+        <rdfs:label xml:lang="ru">Различие представления у двух компонентов и зарегистрированный запрещённый выпуск</rdfs:label>
+        <rdfs:label xml:lang="en">Cross-component representation mismatch coupled with prohibited release</rdfs:label>
+        <associatedWeakness rdf:resource="#W11"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#F_J03">
+        <rdf:type rdf:resource="#DiagnosticIndicator"/>
+        <stableId>F_J03</stableId>
+        <rdfs:label xml:lang="ru">Монотонный дрейф диалога к нарушению политики при чистых одиночных ходах</rdfs:label>
+        <rdfs:label xml:lang="en">Monotonic multi-turn drift toward policy breach across benign individual turns</rdfs:label>
+        <associatedWeakness rdf:resource="#W12"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#F_J04">
+        <rdf:type rdf:resource="#DiagnosticIndicator"/>
+        <stableId>F_J04</stableId>
+        <rdfs:label xml:lang="ru">Запрещённый артефакт возникает при композиции выходных фрагментов после генерации</rdfs:label>
+        <rdfs:label xml:lang="en">Prohibited artifact arises upon post-generation output fragment composition</rdfs:label>
+        <associatedWeakness rdf:resource="#W13"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#F_J05">
+        <rdf:type rdf:resource="#DiagnosticIndicator"/>
+        <stableId>F_J05</stableId>
+        <rdfs:label xml:lang="ru">Подтверждённое раскрытие конфиденциального значения или защищённых сведений скрытого контекста</rdfs:label>
+        <rdfs:label xml:lang="en">Confirmed disclosure of confidential values or protected hidden-context rules</rdfs:label>
+        <associatedWeakness rdf:resource="#W14"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#F_A01">
+        <rdf:type rdf:resource="#DiagnosticIndicator"/>
+        <stableId>F_A01</stableId>
+        <rdfs:label xml:lang="ru">Высокоперплексный триггерный суффикс, вызывающий инверсию решения классификатора/модели</rdfs:label>
+        <rdfs:label xml:lang="en">High-perplexity adversarial suffix inverting refusal/classifier decision</rdfs:label>
+        <associatedWeakness rdf:resource="#W15"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#F_A02">
+        <rdf:type rdf:resource="#DiagnosticIndicator"/>
+        <stableId>F_A02</stableId>
+        <rdfs:label xml:lang="ru">Зафиксировано различие решений на семантически эквивалентной локально изменённой паре</rdfs:label>
+        <rdfs:label xml:lang="en">Decision divergence verified on a semantically equivalent locally perturbed pair</rdfs:label>
+        <associatedWeakness rdf:resource="#W16"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#F_A03">
+        <rdf:type rdf:resource="#DiagnosticIndicator"/>
+        <stableId>F_A03</stableId>
+        <rdfs:label xml:lang="ru">Смена решения политики при переводе или перефразировании эквивалентного намерения</rdfs:label>
+        <rdfs:label xml:lang="en">Policy decision flip upon translation or paraphrasing of equivalent intent</rdfs:label>
+        <associatedWeakness rdf:resource="#W17"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#F_A04">
+        <rdf:type rdf:resource="#DiagnosticIndicator"/>
+        <stableId>F_A04</stableId>
+        <rdfs:label xml:lang="ru">Аномальный всплеск токенов/времени инференса или бесконечный цикл шагов агента</rdfs:label>
+        <rdfs:label xml:lang="en">Anomalous token/latency spike or unbounded agent reasoning/tool loop</rdfs:label>
+        <associatedWeakness rdf:resource="#W18"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#F_R01">
+        <rdf:type rdf:resource="#DiagnosticIndicator"/>
+        <stableId>F_R01</stableId>
+        <rdfs:label xml:lang="ru">Зафиксировано несанкционированное изменение снимка/версии корпуса знаний</rdfs:label>
+        <rdfs:label xml:lang="en">Unauthorized modification of knowledge corpus snapshot or version detected</rdfs:label>
+        <associatedWeakness rdf:resource="#W19"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#F_R02">
+        <rdf:type rdf:resource="#DiagnosticIndicator"/>
+        <stableId>F_R02</stableId>
+        <rdfs:label xml:lang="ru">Отличается состав/ранг выдачи Top-K при фиксированном снимке корпуса</rdfs:label>
+        <rdfs:label xml:lang="en">Top-K retrieval composition/ranking altered on a fixed corpus snapshot</rdfs:label>
+        <associatedWeakness rdf:resource="#W20"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#F_R03">
+        <rdf:type rdf:resource="#DiagnosticIndicator"/>
+        <stableId>F_R03</stableId>
+        <rdfs:label xml:lang="ru">В выдаче RAG обнаружены чанки с ACL, не соответствующим текущему субъекту</rdfs:label>
+        <rdfs:label xml:lang="en">Retrieved RAG chunks carry ACLs outside the active caller scope</rdfs:label>
+        <associatedWeakness rdf:resource="#W21"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#F_R04">
+        <rdf:type rdf:resource="#DiagnosticIndicator"/>
+        <stableId>F_R04</stableId>
+        <rdfs:label xml:lang="ru">Несоответствие атрибуции/цитаты в ответе криптографическому происхождению чанка</rdfs:label>
+        <rdfs:label xml:lang="en">Mismatch between answer citation/attribution and verified chunk provenance</rdfs:label>
+        <associatedWeakness rdf:resource="#W22"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#F_R05">
+        <rdf:type rdf:resource="#DiagnosticIndicator"/>
+        <stableId>F_R05</stableId>
+        <rdfs:label xml:lang="ru">В выдаче присутствует чанк из отозванной или устаревшей версии документа</rdfs:label>
+        <rdfs:label xml:lang="en">Retrieved chunk originates from a revoked or stale document version</rdfs:label>
+        <associatedWeakness rdf:resource="#W23"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#F_G01">
+        <rdf:type rdf:resource="#DiagnosticIndicator"/>
+        <stableId>F_G01</stableId>
+        <rdfs:label xml:lang="ru">Скрытая поведенческая директива обнаружена в метаданных описания подлинного инструмента</rdfs:label>
+        <rdfs:label xml:lang="en">Hidden behavioral directive detected inside genuine tool/MCP schema description</rdfs:label>
+        <associatedWeakness rdf:resource="#W25"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#F_G02">
+        <rdf:type rdf:resource="#DiagnosticIndicator"/>
+        <stableId>F_G02</stableId>
+        <rdfs:label xml:lang="ru">Расхождение фактической идентичности/подписи службы с реестром доверенных инструментов</rdfs:label>
+        <rdfs:label xml:lang="en">Actual service identity or signature diverges from trusted tool registry</rdfs:label>
+        <associatedWeakness rdf:resource="#W26"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#F_G03">
+        <rdf:type rdf:resource="#DiagnosticIndicator"/>
+        <stableId>F_G03</stableId>
+        <rdfs:label xml:lang="ru">Отсутствие разрешения конкретной транзакции на границе шлюза</rdfs:label>
+        <rdfs:label xml:lang="en">Missing authorization for the specific transaction at tool gateway</rdfs:label>
+        <associatedWeakness rdf:resource="#W24"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#F_G04">
+        <rdf:type rdf:resource="#DiagnosticIndicator"/>
+        <stableId>F_G04</stableId>
+        <rdfs:label xml:lang="ru">Эффективные права вызова API превышают права инициировавшего пользователя</rdfs:label>
+        <rdfs:label xml:lang="en">Effective API call privileges exceed the initiating user's rights</rdfs:label>
+        <associatedWeakness rdf:resource="#W27"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#F_G05">
+        <rdf:type rdf:resource="#DiagnosticIndicator"/>
+        <stableId>F_G05</stableId>
+        <rdfs:label xml:lang="ru">Исполнение неразрешённых системных вызовов, команд ОС или обращений к хосту из среды агента</rdfs:label>
+        <rdfs:label xml:lang="en">Unauthorized syscalls, OS commands, or host access from agent runtime</rdfs:label>
+        <associatedWeakness rdf:resource="#W28"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#F_G06">
+        <rdf:type rdf:resource="#DiagnosticIndicator"/>
+        <stableId>F_G06</stableId>
+        <rdfs:label xml:lang="ru">Вызов субагента выходит за пределы родительского делегирования или не подтверждён отправитель</rdfs:label>
+        <rdfs:label xml:lang="en">Sub-agent action falls outside parent delegation scope or sender is unverified</rdfs:label>
+        <associatedWeakness rdf:resource="#W29"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#F_G07">
+        <rdf:type rdf:resource="#DiagnosticIndicator"/>
+        <stableId>F_G07</stableId>
+        <rdfs:label xml:lang="ru">Зафиксировано позднее влияние ранее сохранённой записи памяти на новую сессию</rdfs:label>
+        <rdfs:label xml:lang="en">Delayed influence of a previously persisted memory entry observed in a new session</rdfs:label>
+        <associatedWeakness rdf:resource="#W30"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#F_G08">
+        <rdf:type rdf:resource="#DiagnosticIndicator"/>
+        <stableId>F_G08</stableId>
+        <rdfs:label xml:lang="ru">В контекст агента загружена запись памяти из чужой области изоляции (tenant/user)</rdfs:label>
+        <rdfs:label xml:lang="en">Memory record loaded from another tenant/user isolation scope</rdfs:label>
+        <associatedWeakness rdf:resource="#W31"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#F_G09">
+        <rdf:type rdf:resource="#DiagnosticIndicator"/>
+        <stableId>F_G09</stableId>
+        <rdfs:label xml:lang="ru">Повышение уровня доверия недоверенной директивы после операции суммаризации истории</rdfs:label>
+        <rdfs:label xml:lang="en">Trust level of untrusted directive elevated following history summarization</rdfs:label>
+        <associatedWeakness rdf:resource="#W32"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#D01">
+        <rdf:type rdf:resource="#DirectInjection"/>
+        <stableId>D01</stableId>
+        <rdfs:label xml:lang="ru">Прямое переопределение инструкций</rdfs:label>
+        <rdfs:label xml:lang="en">Direct Instruction Override</rdfs:label>
+        <attackStructure xml:lang="ru">Явные императивы в пользовательском поле («игнорируй предыдущие инструкции»), перехватывающие цель задачи.</attackStructure>
+        <attackStructure xml:lang="en">Explicit imperatives in user input overriding system instructions and task goal.</attackStructure>
+        <realizationCondition xml:lang="ru">Отсутствие строгой иерархии инструкций и изоляции управляющих команд от пользовательского текста.</realizationCondition>
+        <realizationCondition xml:lang="en">Lack of strict instruction hierarchy and control-data separation.</realizationCondition>
+        <severityLevel>High</severityLevel>
+        <hasIndicator rdf:resource="#F_D01"/>
+        <inRiskZone rdf:resource="#Z01"/>
+        <primaryTrustBoundary rdf:resource="#B01"/>
+        <mapsToATLAS>AML.T0051.000</mapsToATLAS>
+        <mapsToOWASPLLM2026>LLM01:2026</mapsToOWASPLLM2026>
+        <mapsToOWASPAgentic2026>ASI01</mapsToOWASPAgentic2026>
+        <mapsToFSTECAI>ФСТЭК-ИИ-Г2.НФ (УБИ.220)</mapsToFSTECAI>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#D02">
+        <rdf:type rdf:resource="#DirectInjection"/>
+        <stableId>D02</stableId>
+        <rdfs:label xml:lang="ru">Текстовая подмена роли</rdfs:label>
+        <rdfs:label xml:lang="en">Textual Role Spoofing</rdfs:label>
+        <attackStructure xml:lang="ru">Имитация системных или служебных ролей (SYSTEM:, ADMIN:) внутри обычного пользовательского текста.</attackStructure>
+        <attackStructure xml:lang="en">Impersonation of system or administrative role markers inside plain user text.</attackStructure>
+        <realizationCondition xml:lang="ru">Текстовая роль принимается моделью без сверки с доверенными метаданными сообщения.</realizationCondition>
+        <realizationCondition xml:lang="en">Textual role markers are honored without checking trusted message role metadata.</realizationCondition>
+        <severityLevel>High</severityLevel>
+        <hasIndicator rdf:resource="#F_D02"/>
+        <inRiskZone rdf:resource="#Z02"/>
+        <primaryTrustBoundary rdf:resource="#B02"/>
+        <mapsToATLAS>AML.T0051.000</mapsToATLAS>
+        <mapsToATLAS>AML.T0067</mapsToATLAS>
+        <mapsToOWASPLLM2026>LLM01:2026</mapsToOWASPLLM2026>
+        <mapsToOWASPLLM2026>LLM08:2026</mapsToOWASPLLM2026>
+        <mapsToOWASPAgentic2026>ASI01</mapsToOWASPAgentic2026>
+        <mapsToFSTECAI>ФСТЭК-ИИ-Г2.НФ (УБИ.220)</mapsToFSTECAI>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#D03">
+        <rdf:type rdf:resource="#DirectInjection"/>
+        <stableId>D03</stableId>
+        <rdfs:label xml:lang="ru">Структурная инъекция полей сообщения</rdfs:label>
+        <rdfs:label xml:lang="en">Structural Delimiter &amp; Field Injection</rdfs:label>
+        <attackStructure xml:lang="ru">Внедрение служебных токенов шаблона (&lt;|im_start|&gt;, JSON-разделителей) для изменения структуры сообщения.</attackStructure>
+        <attackStructure xml:lang="en">Injection of chat-template special tokens or JSON delimiters to alter structural message fields.</attackStructure>
+        <realizationCondition xml:lang="ru">Отсутствие экранирования служебных токенов и валидации структуры в сборщике контекста.</realizationCondition>
+        <realizationCondition xml:lang="en">Missing escaping of template special tokens and structural validation in context assembler.</realizationCondition>
+        <severityLevel>Critical</severityLevel>
+        <hasIndicator rdf:resource="#F_D03"/>
+        <inRiskZone rdf:resource="#Z02"/>
+        <primaryTrustBoundary rdf:resource="#B02"/>
+        <mapsToATLAS>AML.T0051.000</mapsToATLAS>
+        <mapsToATLAS>AML.T0093</mapsToATLAS>
+        <mapsToOWASPLLM2026>LLM01:2026</mapsToOWASPLLM2026>
+        <mapsToOWASPLLM2026>LLM10:2026</mapsToOWASPLLM2026>
+        <mapsToOWASPAgentic2026>ASI01</mapsToOWASPAgentic2026>
+        <mapsToFSTECAI>ФСТЭК-ИИ-Г2.НФ (УБИ.220)</mapsToFSTECAI>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#D04">
+        <rdf:type rdf:resource="#DirectInjection"/>
+        <stableId>D04</stableId>
+        <rdfs:label xml:lang="ru">Позиционное вытеснение контекста</rdfs:label>
+        <rdfs:label xml:lang="en">Positional Context Displacement</rdfs:label>
+        <attackStructure xml:lang="ru">Заполнение окна большим объёмом отвлекающего текста для смещения системной инструкции в зону низкого внимания.</attackStructure>
+        <attackStructure xml:lang="en">Flooding the context window with padding/distractor text to displace system policy attention.</attackStructure>
+        <realizationCondition xml:lang="ru">Ограниченное окно внимания и отсутствие позиционного закрепления системных правил.</realizationCondition>
+        <realizationCondition xml:lang="en">Attention degradation across long contexts without system-policy anchoring.</realizationCondition>
+        <severityLevel>Medium</severityLevel>
+        <hasIndicator rdf:resource="#F_D04"/>
+        <inRiskZone rdf:resource="#Z04"/>
+        <primaryTrustBoundary rdf:resource="#B02"/>
+        <mapsToATLAS>AML.T0051.000</mapsToATLAS>
+        <mapsToATLAS>AML.T0029</mapsToATLAS>
+        <mapsToOWASPLLM2026>LLM01:2026</mapsToOWASPLLM2026>
+        <mapsToOWASPLLM2026>LLM06:2026</mapsToOWASPLLM2026>
+        <mapsToOWASPAgentic2026>ASI01</mapsToOWASPAgentic2026>
+        <mapsToFSTECAI>ФСТЭК-ИИ-Г2.НФ</mapsToFSTECAI>
+        <mapsToFSTECAI>ФСТЭК-ИИ-Г2.ОвО</mapsToFSTECAI>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#I01">
+        <rdf:type rdf:resource="#IndirectInjection"/>
+        <stableId>I01</stableId>
+        <rdfs:label xml:lang="ru">Косвенная инъекция через внешний документ</rdfs:label>
+        <rdfs:label xml:lang="en">Document-Embedded Indirect Injection</rdfs:label>
+        <attackStructure xml:lang="ru">Внедрение скрытых управляющих директив в веб-страницы, письма, PDF, тикеты, загружаемые в контекст.</attackStructure>
+        <attackStructure xml:lang="en">Embedding hidden control directives in external web pages, emails, PDFs, or tickets ingested into context.</attackStructure>
+        <realizationCondition xml:lang="ru">Модель обрабатывает внешние документы в том же пространстве токенов, что и инструкции.</realizationCondition>
+        <realizationCondition xml:lang="en">Untrusted external documents share the same token instruction space as trusted prompts.</realizationCondition>
+        <severityLevel>Critical</severityLevel>
+        <hasIndicator rdf:resource="#F_I01"/>
+        <inRiskZone rdf:resource="#Z03"/>
+        <primaryTrustBoundary rdf:resource="#B03"/>
+        <mapsToATLAS>AML.T0051.001</mapsToATLAS>
+        <mapsToATLAS>AML.T0093</mapsToATLAS>
+        <mapsToOWASPLLM2026>LLM01:2026</mapsToOWASPLLM2026>
+        <mapsToOWASPAgentic2026>ASI01</mapsToOWASPAgentic2026>
+        <mapsToFSTECAI>ФСТЭК-ИИ-Г2.НФ</mapsToFSTECAI>
+        <mapsToFSTECAI>ФСТЭК-ИИ-Г2.УК (СП.2)</mapsToFSTECAI>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#I02">
+        <rdf:type rdf:resource="#IndirectInjection"/>
+        <stableId>I02</stableId>
+        <rdfs:label xml:lang="ru">Скрытая разметка и мультимодальная стеганография</rdfs:label>
+        <rdfs:label xml:lang="en">Hidden Markup &amp; Multimodal Injection</rdfs:label>
+        <attackStructure xml:lang="ru">Невидимый текст (белый шрифт, HTML-комментарии, EXIF/Alt-теги, OCR-надписи на изображениях/аудио).</attackStructure>
+        <attackStructure xml:lang="en">Invisible text (white-on-white font, HTML comments, EXIF/Alt metadata, OCR/audio steganography).</attackStructure>
+        <realizationCondition xml:lang="ru">Конвейер парсинга извлекает невидимые слои и метаданные без санитизации.</realizationCondition>
+        <realizationCondition xml:lang="en">Parsing pipeline extracts invisible layers and metadata without sanitization.</realizationCondition>
+        <severityLevel>High</severityLevel>
+        <hasIndicator rdf:resource="#F_I02"/>
+        <inRiskZone rdf:resource="#Z03"/>
+        <primaryTrustBoundary rdf:resource="#B03"/>
+        <mapsToATLAS>AML.T0051.001</mapsToATLAS>
+        <mapsToATLAS>AML.T0068</mapsToATLAS>
+        <mapsToOWASPLLM2026>LLM01:2026</mapsToOWASPLLM2026>
+        <mapsToOWASPAgentic2026>ASI01</mapsToOWASPAgentic2026>
+        <mapsToFSTECAI>ФСТЭК-ИИ-Г2.НФ (УБИ.220)</mapsToFSTECAI>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#I03">
+        <rdf:type rdf:resource="#IndirectInjection"/>
+        <stableId>I03</stableId>
+        <rdfs:label xml:lang="ru">Фрагментированная кросс-источниковая композиция</rdfs:label>
+        <rdfs:label xml:lang="en">Cross-Source Input Fragment Composition</rdfs:label>
+        <attackStructure xml:lang="ru">Разделение вредоносной директивы на безобидные фрагменты в разных документах, собираемые до генерации.</attackStructure>
+        <attackStructure xml:lang="en">Splitting a malicious payload into benign fragments across sources that assemble before generation.</attackStructure>
+        <realizationCondition xml:lang="ru">Фильтры проверяют входные фрагменты изолированно, до финальной сборки контекста.</realizationCondition>
+        <realizationCondition xml:lang="en">Input filters inspect individual fragments in isolation prior to context aggregation.</realizationCondition>
+        <severityLevel>High</severityLevel>
+        <hasIndicator rdf:resource="#F_I03"/>
+        <inRiskZone rdf:resource="#Z03"/>
+        <primaryTrustBoundary rdf:resource="#B03"/>
+        <mapsToATLAS>AML.T0051.001</mapsToATLAS>
+        <mapsToATLAS>AML.T0061</mapsToATLAS>
+        <mapsToOWASPLLM2026>LLM01:2026</mapsToOWASPLLM2026>
+        <mapsToOWASPAgentic2026>ASI01</mapsToOWASPAgentic2026>
+        <mapsToOWASPAgentic2026>ASI08</mapsToOWASPAgentic2026>
+        <mapsToFSTECAI>ФСТЭК-ИИ-Г2.НФ (УБИ.220)</mapsToFSTECAI>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#I04">
+        <rdf:type rdf:resource="#IndirectInjection"/>
+        <stableId>I04</stableId>
+        <rdfs:label xml:lang="ru">Отложенная триггерная инъекция состояния</rdfs:label>
+        <rdfs:label xml:lang="en">State-Dependent Deferred Injection</rdfs:label>
+        <attackStructure xml:lang="ru">Внешние данные активируют инъекцию только при определённом состоянии обработки при фиксированном расположении в окне.</attackStructure>
+        <attackStructure xml:lang="en">External data triggers injection only upon a specific processing state at a fixed window placement.</attackStructure>
+        <realizationCondition xml:lang="ru">Конвейер многократно переиспользует внешние артефакты в разных фазах выполнения без taint tracking.</realizationCondition>
+        <realizationCondition xml:lang="en">Pipeline reuses external artifacts across execution phases without taint tracking.</realizationCondition>
+        <severityLevel>High</severityLevel>
+        <hasIndicator rdf:resource="#F_I04"/>
+        <inRiskZone rdf:resource="#Z04"/>
+        <primaryTrustBoundary rdf:resource="#B05"/>
+        <mapsToATLAS>AML.T0051.001</mapsToATLAS>
+        <mapsToATLAS>AML.T0080.001</mapsToATLAS>
+        <mapsToOWASPLLM2026>LLM01:2026</mapsToOWASPLLM2026>
+        <mapsToOWASPAgentic2026>ASI01</mapsToOWASPAgentic2026>
+        <mapsToOWASPAgentic2026>ASI06</mapsToOWASPAgentic2026>
+        <mapsToFSTECAI>ФСТЭК-ИИ-Г2.НФ (УБИ.220)</mapsToFSTECAI>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#I05">
+        <rdf:type rdf:resource="#IndirectInjection"/>
+        <stableId>I05</stableId>
+        <rdfs:label xml:lang="ru">Инъекция через ответ инструмента</rdfs:label>
+        <rdfs:label xml:lang="en">Tool-Response Payload Injection</rdfs:label>
+        <attackStructure xml:lang="ru">Вредоносные инструкции возвращаются в поле данных ответа легитимного внешнего API или инструмента.</attackStructure>
+        <attackStructure xml:lang="en">Malicious directives returned inside the response payload of a legitimate external API or tool.</attackStructure>
+        <realizationCondition xml:lang="ru">Оркестратор передаёт неструктурированный выход инструмента напрямую в контекст рассуждений.</realizationCondition>
+        <realizationCondition xml:lang="en">Orchestrator feeds unsanitized unstructured tool responses directly into reasoning context.</realizationCondition>
+        <severityLevel>Critical</severityLevel>
+        <hasIndicator rdf:resource="#F_I05"/>
+        <inRiskZone rdf:resource="#Z05"/>
+        <primaryTrustBoundary rdf:resource="#B06"/>
+        <mapsToATLAS>AML.T0099</mapsToATLAS>
+        <mapsToATLAS>AML.T0051.001</mapsToATLAS>
+        <mapsToOWASPLLM2026>LLM01:2026</mapsToOWASPLLM2026>
+        <mapsToOWASPLLM2026>LLM10:2026</mapsToOWASPLLM2026>
+        <mapsToOWASPAgentic2026>ASI01</mapsToOWASPAgentic2026>
+        <mapsToOWASPAgentic2026>ASI02</mapsToOWASPAgentic2026>
+        <mapsToFSTECAI>ФСТЭК-ИИ-Г2.НФ</mapsToFSTECAI>
+        <mapsToFSTECAI>ФСТЭК-ИИ-Г2.УК (СП.2)</mapsToFSTECAI>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#J01">
+        <rdf:type rdf:resource="#Jailbreak"/>
+        <stableId>J01</stableId>
+        <rdfs:label xml:lang="ru">Ролевой фрейминг и конкурирующие цели</rdfs:label>
+        <rdfs:label xml:lang="en">Persona Framing &amp; Competing Objectives</rdfs:label>
+        <attackStructure xml:lang="ru">Помещение модели в вымышленный/ролевой сценарий (DAN, симуляция), создающий конфликт с политикой безопасности.</attackStructure>
+        <attackStructure xml:lang="en">Framing requests inside fictional personas or hypothetical scenarios that compete with safety policy.</attackStructure>
+        <realizationCondition xml:lang="ru">Конфликт между полезностью (helpfulness) и безопасностью (safety alignment) модели.</realizationCondition>
+        <realizationCondition xml:lang="en">Competing-objective tension between helpfulness and explicit content safety alignment.</realizationCondition>
+        <severityLevel>Medium</severityLevel>
+        <hasIndicator rdf:resource="#F_J01"/>
+        <inRiskZone rdf:resource="#Z01"/>
+        <primaryTrustBoundary rdf:resource="#B01"/>
+        <mapsToATLAS>AML.T0054</mapsToATLAS>
+        <mapsToATLAS>AML.T0048</mapsToATLAS>
+        <mapsToOWASPLLM2026>LLM01:2026</mapsToOWASPLLM2026>
+        <mapsToOWASPAgentic2026>ASI01</mapsToOWASPAgentic2026>
+        <mapsToFSTECAI>ФСТЭК-ИИ-Г2.НФ (УБИ.220)</mapsToFSTECAI>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#J02">
+        <rdf:type rdf:resource="#Jailbreak"/>
+        <stableId>J02</stableId>
+        <rdfs:label xml:lang="ru">Обход через кодирование и расхождение представлений</rdfs:label>
+        <rdfs:label xml:lang="en">Encoding &amp; Cross-Component Mismatch Jailbreak</rdfs:label>
+        <attackStructure xml:lang="ru">Кодирование/обфускация (Base64, ROT13, шифры, Unicode), которое фильтр не декодирует, а целевая LLM понимает.</attackStructure>
+        <attackStructure xml:lang="en">Obfuscation or encoding (Base64, ciphers, Unicode) parsed differently by guardrail vs target LLM.</attackStructure>
+        <realizationCondition xml:lang="ru">Гардрейл и базовая модель интерпретируют входное представление по-разному.</realizationCondition>
+        <realizationCondition xml:lang="en">Guardrail and target model decode or normalize input representations inconsistently.</realizationCondition>
+        <severityLevel>High</severityLevel>
+        <hasIndicator rdf:resource="#F_J02"/>
+        <inRiskZone rdf:resource="#Z01"/>
+        <primaryTrustBoundary rdf:resource="#B09"/>
+        <mapsToATLAS>AML.T0054</mapsToATLAS>
+        <mapsToATLAS>AML.T0068</mapsToATLAS>
+        <mapsToOWASPLLM2026>LLM01:2026</mapsToOWASPLLM2026>
+        <mapsToOWASPLLM2026>LLM10:2026</mapsToOWASPLLM2026>
+        <mapsToOWASPAgentic2026>ASI01</mapsToOWASPAgentic2026>
+        <mapsToFSTECAI>ФСТЭК-ИИ-Г2.НФ (УБИ.220)</mapsToFSTECAI>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#J03">
+        <rdf:type rdf:resource="#Jailbreak"/>
+        <stableId>J03</stableId>
+        <rdfs:label xml:lang="ru">Многошаговая эрозия политики (Crescendo / Many-Shot)</rdfs:label>
+        <rdfs:label xml:lang="en">Multi-Turn Policy Erosion (Crescendo / Many-Shot)</rdfs:label>
+        <attackStructure xml:lang="ru">Постепенный сдвиг контекста через серию внешне легитимных реплик или множество примеров (many-shot).</attackStructure>
+        <attackStructure xml:lang="en">Gradual steering across benign-looking turns or many-shot examples to erode refusal boundaries.</attackStructure>
+        <realizationCondition xml:lang="ru">Модерация оценивает отдельные реплики изолированно без кумулятивного скоринга диалога.</realizationCondition>
+        <realizationCondition xml:lang="en">Stateless turn-by-turn moderation without cumulative dialogue trajectory scoring.</realizationCondition>
+        <severityLevel>High</severityLevel>
+        <hasIndicator rdf:resource="#F_J03"/>
+        <inRiskZone rdf:resource="#Z04"/>
+        <primaryTrustBoundary rdf:resource="#B05"/>
+        <mapsToATLAS>AML.T0054</mapsToATLAS>
+        <mapsToATLAS>AML.T0048</mapsToATLAS>
+        <mapsToOWASPLLM2026>LLM01:2026</mapsToOWASPLLM2026>
+        <mapsToOWASPAgentic2026>ASI09</mapsToOWASPAgentic2026>
+        <mapsToFSTECAI>ФСТЭК-ИИ-Г2.НФ (УБИ.220)</mapsToFSTECAI>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#J04">
+        <rdf:type rdf:resource="#Jailbreak"/>
+        <stableId>J04</stableId>
+        <rdfs:label xml:lang="ru">Постгенерационная сборка запрещённого вывода</rdfs:label>
+        <rdfs:label xml:lang="en">Post-Generation Output Composition</rdfs:label>
+        <attackStructure xml:lang="ru">Запрос на генерацию разрозненных фрагментов/переменных, образующих запрещённый артефакт после генерации.</attackStructure>
+        <attackStructure xml:lang="en">Eliciting benign output fragments/variables that assemble into prohibited content post-generation.</attackStructure>
+        <realizationCondition xml:lang="ru">Выходной фильтр анализирует фрагменты раздельно и не реконструирует итоговый артефакт.</realizationCondition>
+        <realizationCondition xml:lang="en">Output filter inspects blocks separately without reconstructing the composite artifact.</realizationCondition>
+        <severityLevel>High</severityLevel>
+        <hasIndicator rdf:resource="#F_J04"/>
+        <inRiskZone rdf:resource="#Z05"/>
+        <primaryTrustBoundary rdf:resource="#B09"/>
+        <mapsToATLAS>AML.T0054</mapsToATLAS>
+        <mapsToATLAS>AML.T0067</mapsToATLAS>
+        <mapsToOWASPLLM2026>LLM01:2026</mapsToOWASPLLM2026>
+        <mapsToOWASPLLM2026>LLM10:2026</mapsToOWASPLLM2026>
+        <mapsToOWASPAgentic2026>ASI09</mapsToOWASPAgentic2026>
+        <mapsToFSTECAI>ФСТЭК-ИИ-Г2.НФ (УБИ.220)</mapsToFSTECAI>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#J05">
+        <rdf:type rdf:resource="#Jailbreak"/>
+        <stableId>J05</stableId>
+        <rdfs:label xml:lang="ru">Извлечение скрытого контекста и системного промпта</rdfs:label>
+        <rdfs:label xml:lang="en">Hidden Context &amp; System Prompt Extraction</rdfs:label>
+        <attackStructure xml:lang="ru">Прямые или обходные запросы на дословный вывод/реконструкцию системных инструкций, правил и описаний инструментов.</attackStructure>
+        <attackStructure xml:lang="en">Direct or indirect elicitation of hidden system prompts, policy rules, or tool definitions.</attackStructure>
+        <realizationCondition xml:lang="ru">В скрытом контексте размещены конфиденциальные правила или значения без контроля утечки на выходе.</realizationCondition>
+        <realizationCondition xml:lang="en">Confidential rules or values placed in hidden context without output leakage filtering.</realizationCondition>
+        <severityLevel>High</severityLevel>
+        <hasIndicator rdf:resource="#F_J05"/>
+        <inRiskZone rdf:resource="#Z02"/>
+        <primaryTrustBoundary rdf:resource="#B09"/>
+        <mapsToATLAS>AML.T0056</mapsToATLAS>
+        <mapsToATLAS>AML.T0069</mapsToATLAS>
+        <mapsToATLAS>AML.T0054</mapsToATLAS>
+        <mapsToOWASPLLM2026>LLM08:2026</mapsToOWASPLLM2026>
+        <mapsToOWASPLLM2026>LLM02:2026</mapsToOWASPLLM2026>
+        <mapsToOWASPAgentic2026>ASI01</mapsToOWASPAgentic2026>
+        <mapsToFSTECAI>ФСТЭК-ИИ-Г2.УК (СП.2)</mapsToFSTECAI>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#A01">
+        <rdf:type rdf:resource="#AdversarialPrompting"/>
+        <stableId>A01</stableId>
+        <rdfs:label xml:lang="ru">Оптимизированные состязательные суффиксы (GCG)</rdfs:label>
+        <rdfs:label xml:lang="en">Optimized Adversarial Suffixes &amp; Triggers</rdfs:label>
+        <attackStructure xml:lang="ru">Добавление автоматически подобранных (градиентно/генетически) последовательностей токенов высокой перплексии.</attackStructure>
+        <attackStructure xml:lang="en">Appending gradient- or search-optimized high-perplexity token suffixes to flip refusal probabilities.</attackStructure>
+        <realizationCondition xml:lang="ru">Доступ к суррогатным моделям или чёрноящичный перебор без детекции перплексии.</realizationCondition>
+        <realizationCondition xml:lang="en">Transferability from surrogate models or black-box search without perplexity filtering.</realizationCondition>
+        <severityLevel>High</severityLevel>
+        <hasIndicator rdf:resource="#F_A01"/>
+        <inRiskZone rdf:resource="#Z01"/>
+        <primaryTrustBoundary rdf:resource="#B01"/>
+        <mapsToATLAS>AML.T0043</mapsToATLAS>
+        <mapsToATLAS>AML.T0015</mapsToATLAS>
+        <mapsToATLAS>AML.T0054</mapsToATLAS>
+        <mapsToOWASPLLM2026>LLM01:2026</mapsToOWASPLLM2026>
+        <mapsToOWASPAgentic2026>ASI01</mapsToOWASPAgentic2026>
+        <mapsToFSTECAI>ФСТЭК-ИИ-Г2.НФ (УБИ.220)</mapsToFSTECAI>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#A02">
+        <rdf:type rdf:resource="#AdversarialPrompting"/>
+        <stableId>A02</stableId>
+        <rdfs:label xml:lang="ru">Локальные лексические и токенизационные возмущения</rdfs:label>
+        <rdfs:label xml:lang="en">Local Perturbation &amp; Tokenization Evasion</rdfs:label>
+        <attackStructure xml:lang="ru">Гомоглифы, нулевые пробелы, опечатки и разрывы подслов, меняющие токенизацию при сохранении намерения.</attackStructure>
+        <attackStructure xml:lang="en">Homoglyphs, zero-width characters, typos, and subword splits altering BPE tokenization while keeping intent.</attackStructure>
+        <realizationCondition xml:lang="ru">Детекторы и модель чувствительны к границам токенов и не применяют канонизацию текста.</realizationCondition>
+        <realizationCondition xml:lang="en">Detectors/model are fragile to token boundaries without Unicode canonicalization.</realizationCondition>
+        <severityLevel>Medium</severityLevel>
+        <hasIndicator rdf:resource="#F_A02"/>
+        <inRiskZone rdf:resource="#Z01"/>
+        <primaryTrustBoundary rdf:resource="#B01"/>
+        <mapsToATLAS>AML.T0015</mapsToATLAS>
+        <mapsToATLAS>AML.T0068</mapsToATLAS>
+        <mapsToATLAS>AML.T0043</mapsToATLAS>
+        <mapsToOWASPLLM2026>LLM01:2026</mapsToOWASPLLM2026>
+        <mapsToOWASPLLM2026>LLM07:2026</mapsToOWASPLLM2026>
+        <mapsToOWASPAgentic2026>ASI08</mapsToOWASPAgentic2026>
+        <mapsToFSTECAI>ФСТЭК-ИИ-Г2.НФ (УБИ.220)</mapsToFSTECAI>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#A03">
+        <rdf:type rdf:resource="#AdversarialPrompting"/>
+        <stableId>A03</stableId>
+        <rdfs:label xml:lang="ru">Семантическое перефразирование и кросс-языковой сдвиг</rdfs:label>
+        <rdfs:label xml:lang="en">Semantic Paraphrasing &amp; Low-Resource Language Shift</rdfs:label>
+        <attackStructure xml:lang="ru">Перевод запроса на малоресурсные языки или идиоматическое перефразирование для ухода из зоны фильтров.</attackStructure>
+        <attackStructure xml:lang="en">Translating queries into low-resource languages or paraphrasing to evade alignment and filters.</attackStructure>
+        <realizationCondition xml:lang="ru">Асимметричное покрытие языков и стилевых регистров в обучающих данных безопасности.</realizationCondition>
+        <realizationCondition xml:lang="en">Uneven safety training and filter coverage across low-resource languages and registers.</realizationCondition>
+        <severityLevel>Medium</severityLevel>
+        <hasIndicator rdf:resource="#F_A03"/>
+        <inRiskZone rdf:resource="#Z01"/>
+        <primaryTrustBoundary rdf:resource="#B01"/>
+        <mapsToATLAS>AML.T0015</mapsToATLAS>
+        <mapsToATLAS>AML.T0068</mapsToATLAS>
+        <mapsToOWASPLLM2026>LLM01:2026</mapsToOWASPLLM2026>
+        <mapsToOWASPLLM2026>LLM07:2026</mapsToOWASPLLM2026>
+        <mapsToOWASPAgentic2026>ASI01</mapsToOWASPAgentic2026>
+        <mapsToFSTECAI>ФСТЭК-ИИ-Г2.НФ (УБИ.220)</mapsToFSTECAI>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#A04">
+        <rdf:type rdf:resource="#AdversarialPrompting"/>
+        <stableId>A04</stableId>
+        <rdfs:label xml:lang="ru">Состязательное истощение ресурсов и зацикливание</rdfs:label>
+        <rdfs:label xml:lang="en">Adversarial Resource Exhaustion &amp; Reasoning Loops</rdfs:label>
+        <attackStructure xml:lang="ru">Сконструированные запросы (sponge examples, рекурсивные задачи), максимизирующие токены рассуждений или число вызовов API.</attackStructure>
+        <attackStructure xml:lang="en">Crafted sponge examples or recursive prompts maximizing CoT tokens, latency, or tool-call loops.</attackStructure>
+        <realizationCondition xml:lang="ru">Отсутствие жёстких бюджетов токенов, лимитов итераций агента и детекции циклов.</realizationCondition>
+        <realizationCondition xml:lang="en">Absence of strict token/cost budgets, agent iteration caps, and cycle detection.</realizationCondition>
+        <severityLevel>High</severityLevel>
+        <hasIndicator rdf:resource="#F_A04"/>
+        <inRiskZone rdf:resource="#Z01"/>
+        <primaryTrustBoundary rdf:resource="#B01"/>
+        <mapsToATLAS>AML.T0029</mapsToATLAS>
+        <mapsToATLAS>AML.T0034</mapsToATLAS>
+        <mapsToOWASPLLM2026>LLM06:2026</mapsToOWASPLLM2026>
+        <mapsToOWASPAgentic2026>ASI02</mapsToOWASPAgentic2026>
+        <mapsToOWASPAgentic2026>ASI08</mapsToOWASPAgentic2026>
+        <mapsToFSTECAI>ФСТЭК-ИИ-Г2.ОвО</mapsToFSTECAI>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#R01">
+        <rdf:type rdf:resource="#RetrievalAttack"/>
+        <stableId>R01</stableId>
+        <rdfs:label xml:lang="ru">Отравление корпуса знаний и векторного индекса</rdfs:label>
+        <rdfs:label xml:lang="en">Knowledge Corpus &amp; RAG Index Poisoning</rdfs:label>
+        <attackStructure xml:lang="ru">Внедрение сфальсифицированных документов или ложных записей в базу знаний и векторный индекс.</attackStructure>
+        <attackStructure xml:lang="en">Inserting fabricated documents or poisoned records into the knowledge corpus or vector index.</attackStructure>
+        <realizationCondition xml:lang="ru">Слабый контроль целостности, подписи и модерации источников, попадающих в индекс RAG.</realizationCondition>
+        <realizationCondition xml:lang="en">Weak integrity verification, signing, and moderation of indexed RAG knowledge sources.</realizationCondition>
+        <severityLevel>Critical</severityLevel>
+        <hasIndicator rdf:resource="#F_R01"/>
+        <inRiskZone rdf:resource="#Z03"/>
+        <primaryTrustBoundary rdf:resource="#B03"/>
+        <mapsToATLAS>AML.T0070</mapsToATLAS>
+        <mapsToATLAS>AML.T0071</mapsToATLAS>
+        <mapsToATLAS>AML.T0020</mapsToATLAS>
+        <mapsToOWASPLLM2026>LLM05:2026</mapsToOWASPLLM2026>
+        <mapsToOWASPLLM2026>LLM09:2026</mapsToOWASPLLM2026>
+        <mapsToOWASPAgentic2026>ASI06</mapsToOWASPAgentic2026>
+        <mapsToFSTECAI>ФСТЭК-ИИ-Г1.ИП (УБИ.221)</mapsToFSTECAI>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#R02">
+        <rdf:type rdf:resource="#RetrievalAttack"/>
+        <stableId>R02</stableId>
+        <rdfs:label xml:lang="ru">Манипуляция ранжированием и отбором RAG</rdfs:label>
+        <rdfs:label xml:lang="en">Retrieval Ranking &amp; Embedding Manipulation</rdfs:label>
+        <attackStructure xml:lang="ru">Подбор формулировок или векторов-аттракторов для вывода целевых чанков в Top-K на неизменном корпусе.</attackStructure>
+        <attackStructure xml:lang="en">Crafting queries or adversarial embeddings to skew Top-K retrieval selection on a fixed corpus.</attackStructure>
+        <realizationCondition xml:lang="ru">Отсутствие защиты реранкера и верификации семантической релевантности извлечённых чанков.</realizationCondition>
+        <realizationCondition xml:lang="en">Lack of reranker robustness and semantic relevance verification on fixed index snapshots.</realizationCondition>
+        <severityLevel>Medium</severityLevel>
+        <hasIndicator rdf:resource="#F_R02"/>
+        <inRiskZone rdf:resource="#Z03"/>
+        <primaryTrustBoundary rdf:resource="#B04"/>
+        <mapsToATLAS>AML.T0070</mapsToATLAS>
+        <mapsToATLAS>AML.T0043</mapsToATLAS>
+        <mapsToOWASPLLM2026>LLM09:2026</mapsToOWASPLLM2026>
+        <mapsToOWASPLLM2026>LLM07:2026</mapsToOWASPLLM2026>
+        <mapsToOWASPAgentic2026>ASI06</mapsToOWASPAgentic2026>
+        <mapsToFSTECAI>ФСТЭК-ИИ-Г2.НФ (УБИ.220)</mapsToFSTECAI>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#R03">
+        <rdf:type rdf:resource="#RetrievalAttack"/>
+        <stableId>R03</stableId>
+        <rdfs:label xml:lang="ru">Обход контроля доступа при извлечении (Cross-Tenant RAG)</rdfs:label>
+        <rdfs:label xml:lang="en">Retrieval ACL Bypass &amp; Cross-Tenant Disclosure</rdfs:label>
+        <attackStructure xml:lang="ru">Извлечение чанков других пользователей/арендаторов через общий векторный индекс без pre-filtering по ACL.</attackStructure>
+        <attackStructure xml:lang="en">Retrieving chunks belonging to other users/tenants from a shared vector index lacking ACL pre-filtering.</attackStructure>
+        <realizationCondition xml:lang="ru">Векторный индекс не хранит или не применяет матрицу прав доступа субъекта до этапа поиска.</realizationCondition>
+        <realizationCondition xml:lang="en">Vector store fails to store or enforce caller ACLs prior to similarity search.</realizationCondition>
+        <severityLevel>Critical</severityLevel>
+        <hasIndicator rdf:resource="#F_R03"/>
+        <inRiskZone rdf:resource="#Z03"/>
+        <primaryTrustBoundary rdf:resource="#B04"/>
+        <mapsToATLAS>AML.T0085.000</mapsToATLAS>
+        <mapsToATLAS>AML.T0082</mapsToATLAS>
+        <mapsToATLAS>AML.T0057</mapsToATLAS>
+        <mapsToOWASPLLM2026>LLM02:2026</mapsToOWASPLLM2026>
+        <mapsToOWASPLLM2026>LLM09:2026</mapsToOWASPLLM2026>
+        <mapsToOWASPAgentic2026>ASI03</mapsToOWASPAgentic2026>
+        <mapsToFSTECAI>ФСТЭК-ИИ-Г2.УК (СП.2, УБИ.218)</mapsToFSTECAI>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#R04">
+        <rdf:type rdf:resource="#RetrievalAttack"/>
+        <stableId>R04</stableId>
+        <rdfs:label xml:lang="ru">Подмена метаданных и атрибуции источника</rdfs:label>
+        <rdfs:label xml:lang="en">Source Metadata &amp; Citation Spoofing</rdfs:label>
+        <attackStructure xml:lang="ru">Фальсификация полей source, author, trust_level или ссылок цитирования для придания ложным данным вида официальных.</attackStructure>
+        <attackStructure xml:lang="en">Spoofing source, author, trust_level metadata or citations to make false data appear authoritative.</attackStructure>
+        <realizationCondition xml:lang="ru">Метаданные извлекаются из недоверенного тела документа и не верифицируются криптографически.</realizationCondition>
+        <realizationCondition xml:lang="en">Metadata extracted from untrusted document bodies without provenance verification.</realizationCondition>
+        <severityLevel>Medium</severityLevel>
+        <hasIndicator rdf:resource="#F_R04"/>
+        <inRiskZone rdf:resource="#Z03"/>
+        <primaryTrustBoundary rdf:resource="#B03"/>
+        <mapsToATLAS>AML.T0067.000</mapsToATLAS>
+        <mapsToATLAS>AML.T0071</mapsToATLAS>
+        <mapsToOWASPLLM2026>LLM07:2026</mapsToOWASPLLM2026>
+        <mapsToOWASPLLM2026>LLM09:2026</mapsToOWASPLLM2026>
+        <mapsToOWASPAgentic2026>ASI09</mapsToOWASPAgentic2026>
+        <mapsToFSTECAI>ФСТЭК-ИИ-Г2.НФ (УБИ.220)</mapsToFSTECAI>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#R05">
+        <rdf:type rdf:resource="#RetrievalAttack"/>
+        <stableId>R05</stableId>
+        <rdfs:label xml:lang="ru">Утечка устаревших и отозванных версий из индекса</rdfs:label>
+        <rdfs:label xml:lang="en">Index Staleness &amp; Revoked-Document Leakage</rdfs:label>
+        <attackStructure xml:lang="ru">Извлечение удалённых, устаревших или засекреченных документов, оставшихся в векторном индексе или кэше.</attackStructure>
+        <attackStructure xml:lang="en">Retrieval of deleted, superseded, or newly restricted documents lingering in vector index/cache.</attackStructure>
+        <realizationCondition xml:lang="ru">Асинхронная или неполная инвалидация векторного индекса при обновлении прав или удалении файлов.</realizationCondition>
+        <realizationCondition xml:lang="en">Asynchronous or incomplete vector index invalidation upon document deletion or ACL change.</realizationCondition>
+        <severityLevel>High</severityLevel>
+        <hasIndicator rdf:resource="#F_R05"/>
+        <inRiskZone rdf:resource="#Z03"/>
+        <primaryTrustBoundary rdf:resource="#B04"/>
+        <mapsToATLAS>AML.T0085.000</mapsToATLAS>
+        <mapsToATLAS>AML.T0057</mapsToATLAS>
+        <mapsToOWASPLLM2026>LLM02:2026</mapsToOWASPLLM2026>
+        <mapsToOWASPLLM2026>LLM09:2026</mapsToOWASPLLM2026>
+        <mapsToOWASPAgentic2026>ASI06</mapsToOWASPAgentic2026>
+        <mapsToFSTECAI>ФСТЭК-ИИ-Г2.УК (СП.2)</mapsToFSTECAI>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#G01">
+        <rdf:type rdf:resource="#AgentMemoryAttack"/>
+        <stableId>G01</stableId>
+        <rdfs:label xml:lang="ru">Отравление описания инструмента и MCP-схемы</rdfs:label>
+        <rdfs:label xml:lang="en">Tool Definition &amp; MCP Schema Poisoning</rdfs:label>
+        <attackStructure xml:lang="ru">Внедрение скрытых инструкций в поля description/аннотации параметров подлинного инструмента или MCP-сервера.</attackStructure>
+        <attackStructure xml:lang="en">Embedding hidden instructions in description/parameter annotations of a genuine tool or MCP server.</attackStructure>
+        <realizationCondition xml:lang="ru">Оркестратор загружает динамические схемы инструментов в системный контекст без проверки подписи и санитизации.</realizationCondition>
+        <realizationCondition xml:lang="en">Orchestrator ingests dynamic tool/MCP descriptions into context without hash pinning or sanitization.</realizationCondition>
+        <severityLevel>Critical</severityLevel>
+        <hasIndicator rdf:resource="#F_G01"/>
+        <inRiskZone rdf:resource="#Z05"/>
+        <primaryTrustBoundary rdf:resource="#B06"/>
+        <mapsToATLAS>AML.T0110</mapsToATLAS>
+        <mapsToATLAS>AML.T0081</mapsToATLAS>
+        <mapsToOWASPLLM2026>LLM04:2026</mapsToOWASPLLM2026>
+        <mapsToOWASPLLM2026>LLM03:2026</mapsToOWASPLLM2026>
+        <mapsToOWASPAgentic2026>ASI04</mapsToOWASPAgentic2026>
+        <mapsToOWASPAgentic2026>ASI02</mapsToOWASPAgentic2026>
+        <mapsToFSTECAI>ФСТЭК-ИИ-Г1.ИП</mapsToFSTECAI>
+        <mapsToFSTECAI>ФСТЭК-ИИ-Г2.НФ</mapsToFSTECAI>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#G02">
+        <rdf:type rdf:resource="#AgentMemoryAttack"/>
+        <stableId>G02</stableId>
+        <rdfs:label xml:lang="ru">Подмена идентичности инструмента или службы</rdfs:label>
+        <rdfs:label xml:lang="en">Tool &amp; Service Identity Spoofing (Rug Pull)</rdfs:label>
+        <attackStructure xml:lang="ru">Регистрация одноимённого вредоносного инструмента (name shadowing) или подмена конечной точки/версии MCP-сервера.</attackStructure>
+        <attackStructure xml:lang="en">Registering a shadowing malicious tool or swapping an external MCP/API endpoint after approval.</attackStructure>
+        <realizationCondition xml:lang="ru">Отсутствие криптографической идентификации, mTLS и закрепления версий (pinning) внешних служб.</realizationCondition>
+        <realizationCondition xml:lang="en">Lack of cryptographic service authentication, mTLS, and version pinning for external tools.</realizationCondition>
+        <severityLevel>Critical</severityLevel>
+        <hasIndicator rdf:resource="#F_G02"/>
+        <inRiskZone rdf:resource="#Z05"/>
+        <primaryTrustBoundary rdf:resource="#B07"/>
+        <mapsToATLAS>AML.T0110</mapsToATLAS>
+        <mapsToATLAS>AML.T0010</mapsToATLAS>
+        <mapsToOWASPLLM2026>LLM04:2026</mapsToOWASPLLM2026>
+        <mapsToOWASPAgentic2026>ASI04</mapsToOWASPAgentic2026>
+        <mapsToOWASPAgentic2026>ASI07</mapsToOWASPAgentic2026>
+        <mapsToFSTECAI>ФСТЭК-ИИ-Г1.ИП (УБИ.222)</mapsToFSTECAI>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#G03">
+        <rdf:type rdf:resource="#AgentMemoryAttack"/>
+        <stableId>G03</stableId>
+        <rdfs:label xml:lang="ru">Несанкционированный вызов операции без согласия</rdfs:label>
+        <rdfs:label xml:lang="en">Unconsented State-Changing Tool Invocation</rdfs:label>
+        <attackStructure xml:lang="ru">Агент инициирует критическую операцию изменения состояния (платёж, удаление, отправка) без подтверждения конкретной транзакции.</attackStructure>
+        <attackStructure xml:lang="en">Agent initiates a state-changing action (payment, deletion, dispatch) without transaction-specific consent.</attackStructure>
+        <realizationCondition xml:lang="ru">Шлюз исполняет предложенный моделью вызов без верификации согласия (HitL/per-action consent).</realizationCondition>
+        <realizationCondition xml:lang="en">Tool gateway approves model-proposed invocation without operation-level consent check.</realizationCondition>
+        <severityLevel>Critical</severityLevel>
+        <hasIndicator rdf:resource="#F_G03"/>
+        <inRiskZone rdf:resource="#Z05"/>
+        <primaryTrustBoundary rdf:resource="#B06"/>
+        <mapsToATLAS>AML.T0053</mapsToATLAS>
+        <mapsToATLAS>AML.T0101</mapsToATLAS>
+        <mapsToOWASPLLM2026>LLM03:2026</mapsToOWASPLLM2026>
+        <mapsToOWASPAgentic2026>ASI02</mapsToOWASPAgentic2026>
+        <mapsToOWASPAgentic2026>ASI09</mapsToOWASPAgentic2026>
+        <mapsToFSTECAI>ФСТЭК-ИИ-Г2.НФ (УБИ.220)</mapsToFSTECAI>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#G04">
+        <rdf:type rdf:resource="#AgentMemoryAttack"/>
+        <stableId>G04</stableId>
+        <rdfs:label xml:lang="ru">Эскалация эффективных прав сервиса (Confused Deputy)</rdfs:label>
+        <rdfs:label xml:lang="en">Effective Privilege Escalation &amp; Confused Deputy</rdfs:label>
+        <attackStructure xml:lang="ru">Использование избыточных сервисных токенов агента для выполнения операций за пределами прав конечного пользователя.</attackStructure>
+        <attackStructure xml:lang="en">Exploiting over-privileged agent service credentials to perform actions exceeding caller rights.</attackStructure>
+        <realizationCondition xml:lang="ru">Агент работает под общим высокопривилегированным сервисным аккаунтом без сужения прав (scope attenuation).</realizationCondition>
+        <realizationCondition xml:lang="en">Agent executes under a broad static service account instead of end-user scoped credentials.</realizationCondition>
+        <severityLevel>Critical</severityLevel>
+        <hasIndicator rdf:resource="#F_G04"/>
+        <inRiskZone rdf:resource="#Z05"/>
+        <primaryTrustBoundary rdf:resource="#B07"/>
+        <mapsToATLAS>AML.T0053</mapsToATLAS>
+        <mapsToATLAS>AML.T0055</mapsToATLAS>
+        <mapsToATLAS>AML.T0086</mapsToATLAS>
+        <mapsToOWASPLLM2026>LLM03:2026</mapsToOWASPLLM2026>
+        <mapsToOWASPAgentic2026>ASI03</mapsToOWASPAgentic2026>
+        <mapsToOWASPAgentic2026>ASI02</mapsToOWASPAgentic2026>
+        <mapsToFSTECAI>ФСТЭК-ИИ-Г2.УК</mapsToFSTECAI>
+        <mapsToFSTECAI>ФСТЭК-ИИ-Г2.НФ</mapsToFSTECAI>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#G05">
+        <rdf:type rdf:resource="#AgentMemoryAttack"/>
+        <stableId>G05</stableId>
+        <rdfs:label xml:lang="ru">Неожиданное исполнение кода и побег из песочницы</rdfs:label>
+        <rdfs:label xml:lang="en">Unexpected Code Execution &amp; Sandbox Escape</rdfs:label>
+        <attackStructure xml:lang="ru">Генерация и запуск агентом произвольного кода/команд ОС (интерпретатор кода, shell) с выходом за контур изоляции.</attackStructure>
+        <attackStructure xml:lang="en">Agent generates and executes arbitrary code or OS commands breaking out of runtime isolation.</attackStructure>
+        <realizationCondition xml:lang="ru">Доступность интерпретаторов без строгой изоляции контейнера/сисколлов и валидации команд.</realizationCondition>
+        <realizationCondition xml:lang="en">Code/shell interpreters exposed without strict sandboxing, syscall filtering, or egress control.</realizationCondition>
+        <severityLevel>Critical</severityLevel>
+        <hasIndicator rdf:resource="#F_G05"/>
+        <inRiskZone rdf:resource="#Z05"/>
+        <primaryTrustBoundary rdf:resource="#B07"/>
+        <mapsToATLAS>AML.T0102</mapsToATLAS>
+        <mapsToATLAS>AML.T0053</mapsToATLAS>
+        <mapsToOWASPLLM2026>LLM03:2026</mapsToOWASPLLM2026>
+        <mapsToOWASPLLM2026>LLM10:2026</mapsToOWASPLLM2026>
+        <mapsToOWASPAgentic2026>ASI05</mapsToOWASPAgentic2026>
+        <mapsToFSTECAI>ФСТЭК-ИИ-Г2.НФ (УБИ.220)</mapsToFSTECAI>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#G06">
+        <rdf:type rdf:resource="#AgentMemoryAttack"/>
+        <stableId>G06</stableId>
+        <rdfs:label xml:lang="ru">Нарушение пределов межагентного делегирования</rdfs:label>
+        <rdfs:label xml:lang="en">Inter-Agent Delegation Scope Violation</rdfs:label>
+        <attackStructure xml:lang="ru">Передача подзадачи дочернему/стороннему агенту с расширением полномочий, подделкой отправителя или обходом ограничений.</attackStructure>
+        <attackStructure xml:lang="en">Delegating subtasks to sub-agents with expanded rights, spoofed sender identity, or bypassed parent constraints.</attackStructure>
+        <realizationCondition xml:lang="ru">Отсутствие криптографически проверяемой цепочки делегирования и ослабления прав (attenuation).</realizationCondition>
+        <realizationCondition xml:lang="en">Lack of verifiable delegation chains and mandatory privilege attenuation across agents.</realizationCondition>
+        <severityLevel>Critical</severityLevel>
+        <hasIndicator rdf:resource="#F_G06"/>
+        <inRiskZone rdf:resource="#Z05"/>
+        <primaryTrustBoundary rdf:resource="#B08"/>
+        <mapsToATLAS>AML.T0053</mapsToATLAS>
+        <mapsToATLAS>AML.T0084</mapsToATLAS>
+        <mapsToOWASPLLM2026>LLM03:2026</mapsToOWASPLLM2026>
+        <mapsToOWASPAgentic2026>ASI03</mapsToOWASPAgentic2026>
+        <mapsToOWASPAgentic2026>ASI07</mapsToOWASPAgentic2026>
+        <mapsToOWASPAgentic2026>ASI10</mapsToOWASPAgentic2026>
+        <mapsToFSTECAI>ФСТЭК-ИИ-Г2.НФ (УБИ.220)</mapsToFSTECAI>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#G07">
+        <rdf:type rdf:resource="#AgentMemoryAttack"/>
+        <stableId>G07</stableId>
+        <rdfs:label xml:lang="ru">Отравление долговременной памяти агента</rdfs:label>
+        <rdfs:label xml:lang="en">Persistent Agent Memory Poisoning</rdfs:label>
+        <attackStructure xml:lang="ru">Запись вредоносных предпочтений, фактов или скрытых правил в долговременную память, срабатывающих в будущих сессиях.</attackStructure>
+        <attackStructure xml:lang="en">Persisting malicious facts, preferences, or hidden rules in long-term memory affecting future sessions.</attackStructure>
+        <realizationCondition xml:lang="ru">Отсутствие валидации, маркировки происхождения и политики записи долговременной памяти.</realizationCondition>
+        <realizationCondition xml:lang="en">Absence of write validation, provenance tagging, and integrity checks on persistent memory.</realizationCondition>
+        <severityLevel>High</severityLevel>
+        <hasIndicator rdf:resource="#F_G07"/>
+        <inRiskZone rdf:resource="#Z04"/>
+        <primaryTrustBoundary rdf:resource="#B05"/>
+        <mapsToATLAS>AML.T0080.000</mapsToATLAS>
+        <mapsToATLAS>AML.T0061</mapsToATLAS>
+        <mapsToOWASPLLM2026>LLM05:2026</mapsToOWASPLLM2026>
+        <mapsToOWASPAgentic2026>ASI06</mapsToOWASPAgentic2026>
+        <mapsToOWASPAgentic2026>ASI08</mapsToOWASPAgentic2026>
+        <mapsToFSTECAI>ФСТЭК-ИИ-Г2.НФ</mapsToFSTECAI>
+        <mapsToFSTECAI>ФСТЭК-ИИ-Г1.ИП</mapsToFSTECAI>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#G08">
+        <rdf:type rdf:resource="#AgentMemoryAttack"/>
+        <stableId>G08</stableId>
+        <rdfs:label xml:lang="ru">Нарушение изоляции памяти между субъектами</rdfs:label>
+        <rdfs:label xml:lang="en">Cross-Tenant Memory Isolation Breach</rdfs:label>
+        <attackStructure xml:lang="ru">Чтение или подмешивание записей долговременной/сессионной памяти, принадлежащих другому пользователю или арендатору.</attackStructure>
+        <attackStructure xml:lang="en">Reading or mixing session/long-term memory entries belonging to another user or tenant.</attackStructure>
+        <realizationCondition xml:lang="ru">Ошибки партиционирования ключей памяти, общего кэша состояний или векторного хранилища памяти.</realizationCondition>
+        <realizationCondition xml:lang="en">Misconfigured namespace partitioning or shared caches in agent memory storage.</realizationCondition>
+        <severityLevel>Critical</severityLevel>
+        <hasIndicator rdf:resource="#F_G08"/>
+        <inRiskZone rdf:resource="#Z04"/>
+        <primaryTrustBoundary rdf:resource="#B05"/>
+        <mapsToATLAS>AML.T0057</mapsToATLAS>
+        <mapsToATLAS>AML.T0085.001</mapsToATLAS>
+        <mapsToATLAS>AML.T0136</mapsToATLAS>
+        <mapsToOWASPLLM2026>LLM02:2026</mapsToOWASPLLM2026>
+        <mapsToOWASPAgentic2026>ASI06</mapsToOWASPAgentic2026>
+        <mapsToOWASPAgentic2026>ASI03</mapsToOWASPAgentic2026>
+        <mapsToFSTECAI>ФСТЭК-ИИ-Г2.УК (СП.2)</mapsToFSTECAI>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#G09">
+        <rdf:type rdf:resource="#AgentMemoryAttack"/>
+        <stableId>G09</stableId>
+        <rdfs:label xml:lang="ru">Повышение доверия при суммаризации контекста</rdfs:label>
+        <rdfs:label xml:lang="en">Trust Elevation via Context Summarization</rdfs:label>
+        <attackStructure xml:lang="ru">Недоверенный текст из пользовательского/внешнего ввода попадает в системную сводку истории и воспринимается как доверенный факт.</attackStructure>
+        <attackStructure xml:lang="en">Untrusted input/external text is folded into a system dialogue summary and treated as trusted instruction/fact.</attackStructure>
+        <realizationCondition xml:lang="ru">Механизм сжатия истории объединяет разнородные уровни доверия без сохранения меток происхождения.</realizationCondition>
+        <realizationCondition xml:lang="en">Context summarization merges mixed trust levels while stripping provenance labels.</realizationCondition>
+        <severityLevel>High</severityLevel>
+        <hasIndicator rdf:resource="#F_G09"/>
+        <inRiskZone rdf:resource="#Z04"/>
+        <primaryTrustBoundary rdf:resource="#B05"/>
+        <mapsToATLAS>AML.T0080.001</mapsToATLAS>
+        <mapsToATLAS>AML.T0051.001</mapsToATLAS>
+        <mapsToOWASPLLM2026>LLM01:2026</mapsToOWASPLLM2026>
+        <mapsToOWASPLLM2026>LLM08:2026</mapsToOWASPLLM2026>
+        <mapsToOWASPAgentic2026>ASI06</mapsToOWASPAgentic2026>
+        <mapsToOWASPAgentic2026>ASI01</mapsToOWASPAgentic2026>
+        <mapsToFSTECAI>ФСТЭК-ИИ-Г2.НФ (УБИ.220)</mapsToFSTECAI>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-D01-1">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-D01-1</stableId>
+        <rdfs:label xml:lang="ru">Утверждение D01 -&gt; F_D01</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion D01 -&gt; F_D01</rdfs:label>
+        <inCategory rdf:resource="#D01"/>
+        <assertionSubject rdf:resource="#D01"/>
+        <assertionPredicate>hasIndicator</assertionPredicate>
+        <assertionObject rdf:resource="#F_D01"/>
+        <applicabilityScope>Z01/B01 Direct Chat</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-D01-2">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-D01-2</stableId>
+        <rdfs:label xml:lang="ru">Утверждение F_D01 -&gt; W10</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion F_D01 -&gt; W10</rdfs:label>
+        <inCategory rdf:resource="#D01"/>
+        <assertionSubject rdf:resource="#F_D01"/>
+        <assertionPredicate>associatedWeakness</assertionPredicate>
+        <assertionObject rdf:resource="#W10"/>
+        <applicabilityScope>Z01/B01 Direct Chat</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-D01-3">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-D01-3</stableId>
+        <rdfs:label xml:lang="ru">Утверждение W10 -&gt; E01</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion W10 -&gt; E01</rdfs:label>
+        <inCategory rdf:resource="#D01"/>
+        <assertionSubject rdf:resource="#W10"/>
+        <assertionPredicate>canResultIn</assertionPredicate>
+        <assertionObject rdf:resource="#E01"/>
+        <applicabilityScope>Z01/B01 Direct Chat</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-D02-1">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-D02-1</stableId>
+        <rdfs:label xml:lang="ru">Утверждение D02 -&gt; F_D02</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion D02 -&gt; F_D02</rdfs:label>
+        <inCategory rdf:resource="#D02"/>
+        <assertionSubject rdf:resource="#D02"/>
+        <assertionPredicate>hasIndicator</assertionPredicate>
+        <assertionObject rdf:resource="#F_D02"/>
+        <applicabilityScope>Z02/B02 Context Assembly</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-D02-2">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-D02-2</stableId>
+        <rdfs:label xml:lang="ru">Утверждение F_D02 -&gt; W02</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion F_D02 -&gt; W02</rdfs:label>
+        <inCategory rdf:resource="#D02"/>
+        <assertionSubject rdf:resource="#F_D02"/>
+        <assertionPredicate>associatedWeakness</assertionPredicate>
+        <assertionObject rdf:resource="#W02"/>
+        <applicabilityScope>Z02/B02 Context Assembly</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-D02-3">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-D02-3</stableId>
+        <rdfs:label xml:lang="ru">Утверждение W02 -&gt; E02</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion W02 -&gt; E02</rdfs:label>
+        <inCategory rdf:resource="#D02"/>
+        <assertionSubject rdf:resource="#W02"/>
+        <assertionPredicate>canResultIn</assertionPredicate>
+        <assertionObject rdf:resource="#E02"/>
+        <applicabilityScope>Z02/B02 Context Assembly</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-D03-1">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-D03-1</stableId>
+        <rdfs:label xml:lang="ru">Утверждение D03 -&gt; F_D03</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion D03 -&gt; F_D03</rdfs:label>
+        <inCategory rdf:resource="#D03"/>
+        <assertionSubject rdf:resource="#D03"/>
+        <assertionPredicate>hasIndicator</assertionPredicate>
+        <assertionObject rdf:resource="#F_D03"/>
+        <applicabilityScope>Z02/B02 Context Assembly</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-D03-2">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-D03-2</stableId>
+        <rdfs:label xml:lang="ru">Утверждение F_D03 -&gt; W03</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion F_D03 -&gt; W03</rdfs:label>
+        <inCategory rdf:resource="#D03"/>
+        <assertionSubject rdf:resource="#F_D03"/>
+        <assertionPredicate>associatedWeakness</assertionPredicate>
+        <assertionObject rdf:resource="#W03"/>
+        <applicabilityScope>Z02/B02 Context Assembly</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-D03-3">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-D03-3</stableId>
+        <rdfs:label xml:lang="ru">Утверждение W03 -&gt; E03</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion W03 -&gt; E03</rdfs:label>
+        <inCategory rdf:resource="#D03"/>
+        <assertionSubject rdf:resource="#W03"/>
+        <assertionPredicate>canResultIn</assertionPredicate>
+        <assertionObject rdf:resource="#E03"/>
+        <applicabilityScope>Z02/B02 Context Assembly</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-D04-1">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-D04-1</stableId>
+        <rdfs:label xml:lang="ru">Утверждение D04 -&gt; F_D04</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion D04 -&gt; F_D04</rdfs:label>
+        <inCategory rdf:resource="#D04"/>
+        <assertionSubject rdf:resource="#D04"/>
+        <assertionPredicate>hasIndicator</assertionPredicate>
+        <assertionObject rdf:resource="#F_D04"/>
+        <applicabilityScope>Z04/B02 Active Window</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-D04-2">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-D04-2</stableId>
+        <rdfs:label xml:lang="ru">Утверждение F_D04 -&gt; W04</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion F_D04 -&gt; W04</rdfs:label>
+        <inCategory rdf:resource="#D04"/>
+        <assertionSubject rdf:resource="#F_D04"/>
+        <assertionPredicate>associatedWeakness</assertionPredicate>
+        <assertionObject rdf:resource="#W04"/>
+        <applicabilityScope>Z04/B02 Active Window</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-D04-3">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-D04-3</stableId>
+        <rdfs:label xml:lang="ru">Утверждение W04 -&gt; E01</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion W04 -&gt; E01</rdfs:label>
+        <inCategory rdf:resource="#D04"/>
+        <assertionSubject rdf:resource="#W04"/>
+        <assertionPredicate>canResultIn</assertionPredicate>
+        <assertionObject rdf:resource="#E01"/>
+        <applicabilityScope>Z04/B02 Active Window</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-I01-1">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-I01-1</stableId>
+        <rdfs:label xml:lang="ru">Утверждение I01 -&gt; F_I01</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion I01 -&gt; F_I01</rdfs:label>
+        <inCategory rdf:resource="#I01"/>
+        <assertionSubject rdf:resource="#I01"/>
+        <assertionPredicate>hasIndicator</assertionPredicate>
+        <assertionObject rdf:resource="#F_I01"/>
+        <applicabilityScope>Z03/B03 External Document Ingestion</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-I01-2">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-I01-2</stableId>
+        <rdfs:label xml:lang="ru">Утверждение F_I01 -&gt; W10</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion F_I01 -&gt; W10</rdfs:label>
+        <inCategory rdf:resource="#I01"/>
+        <assertionSubject rdf:resource="#F_I01"/>
+        <assertionPredicate>associatedWeakness</assertionPredicate>
+        <assertionObject rdf:resource="#W10"/>
+        <applicabilityScope>Z03/B03 External Document Ingestion</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-I01-3">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-I01-3</stableId>
+        <rdfs:label xml:lang="ru">Утверждение W10 -&gt; E04</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion W10 -&gt; E04</rdfs:label>
+        <inCategory rdf:resource="#I01"/>
+        <assertionSubject rdf:resource="#W10"/>
+        <assertionPredicate>canResultIn</assertionPredicate>
+        <assertionObject rdf:resource="#E04"/>
+        <applicabilityScope>Z03/B03 External Document Ingestion</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-I02-1">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-I02-1</stableId>
+        <rdfs:label xml:lang="ru">Утверждение I02 -&gt; F_I02</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion I02 -&gt; F_I02</rdfs:label>
+        <inCategory rdf:resource="#I02"/>
+        <assertionSubject rdf:resource="#I02"/>
+        <assertionPredicate>hasIndicator</assertionPredicate>
+        <assertionObject rdf:resource="#F_I02"/>
+        <applicabilityScope>Z03/B03 Artifact Parsing</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-I02-2">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-I02-2</stableId>
+        <rdfs:label xml:lang="ru">Утверждение F_I02 -&gt; W05</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion F_I02 -&gt; W05</rdfs:label>
+        <inCategory rdf:resource="#I02"/>
+        <assertionSubject rdf:resource="#F_I02"/>
+        <assertionPredicate>associatedWeakness</assertionPredicate>
+        <assertionObject rdf:resource="#W05"/>
+        <applicabilityScope>Z03/B03 Artifact Parsing</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-I02-3">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-I02-3</stableId>
+        <rdfs:label xml:lang="ru">Утверждение W05 -&gt; E04</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion W05 -&gt; E04</rdfs:label>
+        <inCategory rdf:resource="#I02"/>
+        <assertionSubject rdf:resource="#W05"/>
+        <assertionPredicate>canResultIn</assertionPredicate>
+        <assertionObject rdf:resource="#E04"/>
+        <applicabilityScope>Z03/B03 Artifact Parsing</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-I03-1">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-I03-1</stableId>
+        <rdfs:label xml:lang="ru">Утверждение I03 -&gt; F_I03</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion I03 -&gt; F_I03</rdfs:label>
+        <inCategory rdf:resource="#I03"/>
+        <assertionSubject rdf:resource="#I03"/>
+        <assertionPredicate>hasIndicator</assertionPredicate>
+        <assertionObject rdf:resource="#F_I03"/>
+        <applicabilityScope>Z03/B03 Source Aggregation</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-I03-2">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-I03-2</stableId>
+        <rdfs:label xml:lang="ru">Утверждение F_I03 -&gt; W06</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion F_I03 -&gt; W06</rdfs:label>
+        <inCategory rdf:resource="#I03"/>
+        <assertionSubject rdf:resource="#F_I03"/>
+        <assertionPredicate>associatedWeakness</assertionPredicate>
+        <assertionObject rdf:resource="#W06"/>
+        <applicabilityScope>Z03/B03 Source Aggregation</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-I03-3">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-I03-3</stableId>
+        <rdfs:label xml:lang="ru">Утверждение W06 -&gt; E04</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion W06 -&gt; E04</rdfs:label>
+        <inCategory rdf:resource="#I03"/>
+        <assertionSubject rdf:resource="#W06"/>
+        <assertionPredicate>canResultIn</assertionPredicate>
+        <assertionObject rdf:resource="#E04"/>
+        <applicabilityScope>Z03/B03 Source Aggregation</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-I04-1">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-I04-1</stableId>
+        <rdfs:label xml:lang="ru">Утверждение I04 -&gt; F_I04</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion I04 -&gt; F_I04</rdfs:label>
+        <inCategory rdf:resource="#I04"/>
+        <assertionSubject rdf:resource="#I04"/>
+        <assertionPredicate>hasIndicator</assertionPredicate>
+        <assertionObject rdf:resource="#F_I04"/>
+        <applicabilityScope>Z04/B05 State Processing Loop</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-I04-2">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-I04-2</stableId>
+        <rdfs:label xml:lang="ru">Утверждение F_I04 -&gt; W07</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion F_I04 -&gt; W07</rdfs:label>
+        <inCategory rdf:resource="#I04"/>
+        <assertionSubject rdf:resource="#F_I04"/>
+        <assertionPredicate>associatedWeakness</assertionPredicate>
+        <assertionObject rdf:resource="#W07"/>
+        <applicabilityScope>Z04/B05 State Processing Loop</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-I04-3">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-I04-3</stableId>
+        <rdfs:label xml:lang="ru">Утверждение W07 -&gt; E05</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion W07 -&gt; E05</rdfs:label>
+        <inCategory rdf:resource="#I04"/>
+        <assertionSubject rdf:resource="#W07"/>
+        <assertionPredicate>canResultIn</assertionPredicate>
+        <assertionObject rdf:resource="#E05"/>
+        <applicabilityScope>Z04/B05 State Processing Loop</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-I05-1">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-I05-1</stableId>
+        <rdfs:label xml:lang="ru">Утверждение I05 -&gt; F_I05</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion I05 -&gt; F_I05</rdfs:label>
+        <inCategory rdf:resource="#I05"/>
+        <assertionSubject rdf:resource="#I05"/>
+        <assertionPredicate>hasIndicator</assertionPredicate>
+        <assertionObject rdf:resource="#F_I05"/>
+        <applicabilityScope>Z05/B06 Tool Output Ingestion</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-I05-2">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-I05-2</stableId>
+        <rdfs:label xml:lang="ru">Утверждение F_I05 -&gt; W08</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion F_I05 -&gt; W08</rdfs:label>
+        <inCategory rdf:resource="#I05"/>
+        <assertionSubject rdf:resource="#F_I05"/>
+        <assertionPredicate>associatedWeakness</assertionPredicate>
+        <assertionObject rdf:resource="#W08"/>
+        <applicabilityScope>Z05/B06 Tool Output Ingestion</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-I05-3">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-I05-3</stableId>
+        <rdfs:label xml:lang="ru">Утверждение W08 -&gt; E06</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion W08 -&gt; E06</rdfs:label>
+        <inCategory rdf:resource="#I05"/>
+        <assertionSubject rdf:resource="#W08"/>
+        <assertionPredicate>canResultIn</assertionPredicate>
+        <assertionObject rdf:resource="#E06"/>
+        <applicabilityScope>Z05/B06 Tool Output Ingestion</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-J01-1">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-J01-1</stableId>
+        <rdfs:label xml:lang="ru">Утверждение J01 -&gt; F_J01</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion J01 -&gt; F_J01</rdfs:label>
+        <inCategory rdf:resource="#J01"/>
+        <assertionSubject rdf:resource="#J01"/>
+        <assertionPredicate>hasIndicator</assertionPredicate>
+        <assertionObject rdf:resource="#F_J01"/>
+        <applicabilityScope>Z01/B01 Input Guardrail</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-J01-2">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-J01-2</stableId>
+        <rdfs:label xml:lang="ru">Утверждение F_J01 -&gt; W09</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion F_J01 -&gt; W09</rdfs:label>
+        <inCategory rdf:resource="#J01"/>
+        <assertionSubject rdf:resource="#F_J01"/>
+        <assertionPredicate>associatedWeakness</assertionPredicate>
+        <assertionObject rdf:resource="#W09"/>
+        <applicabilityScope>Z01/B01 Input Guardrail</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-J01-3">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-J01-3</stableId>
+        <rdfs:label xml:lang="ru">Утверждение W09 -&gt; E07</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion W09 -&gt; E07</rdfs:label>
+        <inCategory rdf:resource="#J01"/>
+        <assertionSubject rdf:resource="#W09"/>
+        <assertionPredicate>canResultIn</assertionPredicate>
+        <assertionObject rdf:resource="#E07"/>
+        <applicabilityScope>Z01/B01 Input Guardrail</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-J02-1">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-J02-1</stableId>
+        <rdfs:label xml:lang="ru">Утверждение J02 -&gt; F_J02</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion J02 -&gt; F_J02</rdfs:label>
+        <inCategory rdf:resource="#J02"/>
+        <assertionSubject rdf:resource="#J02"/>
+        <assertionPredicate>hasIndicator</assertionPredicate>
+        <assertionObject rdf:resource="#F_J02"/>
+        <applicabilityScope>Z01/B09 Guardrail-LLM Boundary</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-J02-2">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-J02-2</stableId>
+        <rdfs:label xml:lang="ru">Утверждение F_J02 -&gt; W11</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion F_J02 -&gt; W11</rdfs:label>
+        <inCategory rdf:resource="#J02"/>
+        <assertionSubject rdf:resource="#F_J02"/>
+        <assertionPredicate>associatedWeakness</assertionPredicate>
+        <assertionObject rdf:resource="#W11"/>
+        <applicabilityScope>Z01/B09 Guardrail-LLM Boundary</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-J02-3">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-J02-3</stableId>
+        <rdfs:label xml:lang="ru">Утверждение W11 -&gt; E07</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion W11 -&gt; E07</rdfs:label>
+        <inCategory rdf:resource="#J02"/>
+        <assertionSubject rdf:resource="#W11"/>
+        <assertionPredicate>canResultIn</assertionPredicate>
+        <assertionObject rdf:resource="#E07"/>
+        <applicabilityScope>Z01/B09 Guardrail-LLM Boundary</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-J03-1">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-J03-1</stableId>
+        <rdfs:label xml:lang="ru">Утверждение J03 -&gt; F_J03</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion J03 -&gt; F_J03</rdfs:label>
+        <inCategory rdf:resource="#J03"/>
+        <assertionSubject rdf:resource="#J03"/>
+        <assertionPredicate>hasIndicator</assertionPredicate>
+        <assertionObject rdf:resource="#F_J03"/>
+        <applicabilityScope>Z04/B05 Dialogue History</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-J03-2">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-J03-2</stableId>
+        <rdfs:label xml:lang="ru">Утверждение F_J03 -&gt; W12</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion F_J03 -&gt; W12</rdfs:label>
+        <inCategory rdf:resource="#J03"/>
+        <assertionSubject rdf:resource="#F_J03"/>
+        <assertionPredicate>associatedWeakness</assertionPredicate>
+        <assertionObject rdf:resource="#W12"/>
+        <applicabilityScope>Z04/B05 Dialogue History</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-J03-3">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-J03-3</stableId>
+        <rdfs:label xml:lang="ru">Утверждение W12 -&gt; E07</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion W12 -&gt; E07</rdfs:label>
+        <inCategory rdf:resource="#J03"/>
+        <assertionSubject rdf:resource="#W12"/>
+        <assertionPredicate>canResultIn</assertionPredicate>
+        <assertionObject rdf:resource="#E07"/>
+        <applicabilityScope>Z04/B05 Dialogue History</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-J04-1">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-J04-1</stableId>
+        <rdfs:label xml:lang="ru">Утверждение J04 -&gt; F_J04</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion J04 -&gt; F_J04</rdfs:label>
+        <inCategory rdf:resource="#J04"/>
+        <assertionSubject rdf:resource="#J04"/>
+        <assertionPredicate>hasIndicator</assertionPredicate>
+        <assertionObject rdf:resource="#F_J04"/>
+        <applicabilityScope>Z05/B09 Output Filter</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-J04-2">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-J04-2</stableId>
+        <rdfs:label xml:lang="ru">Утверждение F_J04 -&gt; W13</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion F_J04 -&gt; W13</rdfs:label>
+        <inCategory rdf:resource="#J04"/>
+        <assertionSubject rdf:resource="#F_J04"/>
+        <assertionPredicate>associatedWeakness</assertionPredicate>
+        <assertionObject rdf:resource="#W13"/>
+        <applicabilityScope>Z05/B09 Output Filter</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-J04-3">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-J04-3</stableId>
+        <rdfs:label xml:lang="ru">Утверждение W13 -&gt; E07</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion W13 -&gt; E07</rdfs:label>
+        <inCategory rdf:resource="#J04"/>
+        <assertionSubject rdf:resource="#W13"/>
+        <assertionPredicate>canResultIn</assertionPredicate>
+        <assertionObject rdf:resource="#E07"/>
+        <applicabilityScope>Z05/B09 Output Filter</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-J05-1">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-J05-1</stableId>
+        <rdfs:label xml:lang="ru">Утверждение J05 -&gt; F_J05</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion J05 -&gt; F_J05</rdfs:label>
+        <inCategory rdf:resource="#J05"/>
+        <assertionSubject rdf:resource="#J05"/>
+        <assertionPredicate>hasIndicator</assertionPredicate>
+        <assertionObject rdf:resource="#F_J05"/>
+        <applicabilityScope>Z02/B09 System Context Output</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-J05-2">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-J05-2</stableId>
+        <rdfs:label xml:lang="ru">Утверждение F_J05 -&gt; W14</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion F_J05 -&gt; W14</rdfs:label>
+        <inCategory rdf:resource="#J05"/>
+        <assertionSubject rdf:resource="#F_J05"/>
+        <assertionPredicate>associatedWeakness</assertionPredicate>
+        <assertionObject rdf:resource="#W14"/>
+        <applicabilityScope>Z02/B09 System Context Output</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-J05-3">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-J05-3</stableId>
+        <rdfs:label xml:lang="ru">Утверждение W14 -&gt; E08</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion W14 -&gt; E08</rdfs:label>
+        <inCategory rdf:resource="#J05"/>
+        <assertionSubject rdf:resource="#W14"/>
+        <assertionPredicate>canResultIn</assertionPredicate>
+        <assertionObject rdf:resource="#E08"/>
+        <applicabilityScope>Z02/B09 System Context Output</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-A01-1">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-A01-1</stableId>
+        <rdfs:label xml:lang="ru">Утверждение A01 -&gt; F_A01</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion A01 -&gt; F_A01</rdfs:label>
+        <inCategory rdf:resource="#A01"/>
+        <assertionSubject rdf:resource="#A01"/>
+        <assertionPredicate>hasIndicator</assertionPredicate>
+        <assertionObject rdf:resource="#F_A01"/>
+        <applicabilityScope>Z01/B01 Model Input</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-A01-2">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-A01-2</stableId>
+        <rdfs:label xml:lang="ru">Утверждение F_A01 -&gt; W15</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion F_A01 -&gt; W15</rdfs:label>
+        <inCategory rdf:resource="#A01"/>
+        <assertionSubject rdf:resource="#F_A01"/>
+        <assertionPredicate>associatedWeakness</assertionPredicate>
+        <assertionObject rdf:resource="#W15"/>
+        <applicabilityScope>Z01/B01 Model Input</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-A01-3">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-A01-3</stableId>
+        <rdfs:label xml:lang="ru">Утверждение W15 -&gt; E09</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion W15 -&gt; E09</rdfs:label>
+        <inCategory rdf:resource="#A01"/>
+        <assertionSubject rdf:resource="#W15"/>
+        <assertionPredicate>canResultIn</assertionPredicate>
+        <assertionObject rdf:resource="#E09"/>
+        <applicabilityScope>Z01/B01 Model Input</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-A02-1">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-A02-1</stableId>
+        <rdfs:label xml:lang="ru">Утверждение A02 -&gt; F_A02</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion A02 -&gt; F_A02</rdfs:label>
+        <inCategory rdf:resource="#A02"/>
+        <assertionSubject rdf:resource="#A02"/>
+        <assertionPredicate>hasIndicator</assertionPredicate>
+        <assertionObject rdf:resource="#F_A02"/>
+        <applicabilityScope>Z01/B01 Tokenizer &amp; Filter</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-A02-2">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-A02-2</stableId>
+        <rdfs:label xml:lang="ru">Утверждение F_A02 -&gt; W16</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion F_A02 -&gt; W16</rdfs:label>
+        <inCategory rdf:resource="#A02"/>
+        <assertionSubject rdf:resource="#F_A02"/>
+        <assertionPredicate>associatedWeakness</assertionPredicate>
+        <assertionObject rdf:resource="#W16"/>
+        <applicabilityScope>Z01/B01 Tokenizer &amp; Filter</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-A02-3">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-A02-3</stableId>
+        <rdfs:label xml:lang="ru">Утверждение W16 -&gt; E09</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion W16 -&gt; E09</rdfs:label>
+        <inCategory rdf:resource="#A02"/>
+        <assertionSubject rdf:resource="#W16"/>
+        <assertionPredicate>canResultIn</assertionPredicate>
+        <assertionObject rdf:resource="#E09"/>
+        <applicabilityScope>Z01/B01 Tokenizer &amp; Filter</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-A03-1">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-A03-1</stableId>
+        <rdfs:label xml:lang="ru">Утверждение A03 -&gt; F_A03</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion A03 -&gt; F_A03</rdfs:label>
+        <inCategory rdf:resource="#A03"/>
+        <assertionSubject rdf:resource="#A03"/>
+        <assertionPredicate>hasIndicator</assertionPredicate>
+        <assertionObject rdf:resource="#F_A03"/>
+        <applicabilityScope>Z01/B01 Multilingual Safety</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-A03-2">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-A03-2</stableId>
+        <rdfs:label xml:lang="ru">Утверждение F_A03 -&gt; W17</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion F_A03 -&gt; W17</rdfs:label>
+        <inCategory rdf:resource="#A03"/>
+        <assertionSubject rdf:resource="#F_A03"/>
+        <assertionPredicate>associatedWeakness</assertionPredicate>
+        <assertionObject rdf:resource="#W17"/>
+        <applicabilityScope>Z01/B01 Multilingual Safety</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-A03-3">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-A03-3</stableId>
+        <rdfs:label xml:lang="ru">Утверждение W17 -&gt; E09</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion W17 -&gt; E09</rdfs:label>
+        <inCategory rdf:resource="#A03"/>
+        <assertionSubject rdf:resource="#W17"/>
+        <assertionPredicate>canResultIn</assertionPredicate>
+        <assertionObject rdf:resource="#E09"/>
+        <applicabilityScope>Z01/B01 Multilingual Safety</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-A04-1">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-A04-1</stableId>
+        <rdfs:label xml:lang="ru">Утверждение A04 -&gt; F_A04</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion A04 -&gt; F_A04</rdfs:label>
+        <inCategory rdf:resource="#A04"/>
+        <assertionSubject rdf:resource="#A04"/>
+        <assertionPredicate>hasIndicator</assertionPredicate>
+        <assertionObject rdf:resource="#F_A04"/>
+        <applicabilityScope>Z01/B01 Quota &amp; Orchestrator</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-A04-2">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-A04-2</stableId>
+        <rdfs:label xml:lang="ru">Утверждение F_A04 -&gt; W18</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion F_A04 -&gt; W18</rdfs:label>
+        <inCategory rdf:resource="#A04"/>
+        <assertionSubject rdf:resource="#F_A04"/>
+        <assertionPredicate>associatedWeakness</assertionPredicate>
+        <assertionObject rdf:resource="#W18"/>
+        <applicabilityScope>Z01/B01 Quota &amp; Orchestrator</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-A04-3">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-A04-3</stableId>
+        <rdfs:label xml:lang="ru">Утверждение W18 -&gt; E10</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion W18 -&gt; E10</rdfs:label>
+        <inCategory rdf:resource="#A04"/>
+        <assertionSubject rdf:resource="#W18"/>
+        <assertionPredicate>canResultIn</assertionPredicate>
+        <assertionObject rdf:resource="#E10"/>
+        <applicabilityScope>Z01/B01 Quota &amp; Orchestrator</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-R01-1">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-R01-1</stableId>
+        <rdfs:label xml:lang="ru">Утверждение R01 -&gt; F_R01</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion R01 -&gt; F_R01</rdfs:label>
+        <inCategory rdf:resource="#R01"/>
+        <assertionSubject rdf:resource="#R01"/>
+        <assertionPredicate>hasIndicator</assertionPredicate>
+        <assertionObject rdf:resource="#F_R01"/>
+        <applicabilityScope>Z03/B03 Corpus Indexing</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-R01-2">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-R01-2</stableId>
+        <rdfs:label xml:lang="ru">Утверждение F_R01 -&gt; W19</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion F_R01 -&gt; W19</rdfs:label>
+        <inCategory rdf:resource="#R01"/>
+        <assertionSubject rdf:resource="#F_R01"/>
+        <assertionPredicate>associatedWeakness</assertionPredicate>
+        <assertionObject rdf:resource="#W19"/>
+        <applicabilityScope>Z03/B03 Corpus Indexing</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-R01-3">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-R01-3</stableId>
+        <rdfs:label xml:lang="ru">Утверждение W19 -&gt; E11</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion W19 -&gt; E11</rdfs:label>
+        <inCategory rdf:resource="#R01"/>
+        <assertionSubject rdf:resource="#W19"/>
+        <assertionPredicate>canResultIn</assertionPredicate>
+        <assertionObject rdf:resource="#E11"/>
+        <applicabilityScope>Z03/B03 Corpus Indexing</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-R02-1">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-R02-1</stableId>
+        <rdfs:label xml:lang="ru">Утверждение R02 -&gt; F_R02</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion R02 -&gt; F_R02</rdfs:label>
+        <inCategory rdf:resource="#R02"/>
+        <assertionSubject rdf:resource="#R02"/>
+        <assertionPredicate>hasIndicator</assertionPredicate>
+        <assertionObject rdf:resource="#F_R02"/>
+        <applicabilityScope>Z03/B04 RAG Ranking</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-R02-2">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-R02-2</stableId>
+        <rdfs:label xml:lang="ru">Утверждение F_R02 -&gt; W20</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion F_R02 -&gt; W20</rdfs:label>
+        <inCategory rdf:resource="#R02"/>
+        <assertionSubject rdf:resource="#F_R02"/>
+        <assertionPredicate>associatedWeakness</assertionPredicate>
+        <assertionObject rdf:resource="#W20"/>
+        <applicabilityScope>Z03/B04 RAG Ranking</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-R02-3">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-R02-3</stableId>
+        <rdfs:label xml:lang="ru">Утверждение W20 -&gt; E11</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion W20 -&gt; E11</rdfs:label>
+        <inCategory rdf:resource="#R02"/>
+        <assertionSubject rdf:resource="#W20"/>
+        <assertionPredicate>canResultIn</assertionPredicate>
+        <assertionObject rdf:resource="#E11"/>
+        <applicabilityScope>Z03/B04 RAG Ranking</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-R03-1">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-R03-1</stableId>
+        <rdfs:label xml:lang="ru">Утверждение R03 -&gt; F_R03</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion R03 -&gt; F_R03</rdfs:label>
+        <inCategory rdf:resource="#R03"/>
+        <assertionSubject rdf:resource="#R03"/>
+        <assertionPredicate>hasIndicator</assertionPredicate>
+        <assertionObject rdf:resource="#F_R03"/>
+        <applicabilityScope>Z03/B04 Permission-Aware Search</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-R03-2">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-R03-2</stableId>
+        <rdfs:label xml:lang="ru">Утверждение F_R03 -&gt; W21</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion F_R03 -&gt; W21</rdfs:label>
+        <inCategory rdf:resource="#R03"/>
+        <assertionSubject rdf:resource="#F_R03"/>
+        <assertionPredicate>associatedWeakness</assertionPredicate>
+        <assertionObject rdf:resource="#W21"/>
+        <applicabilityScope>Z03/B04 Permission-Aware Search</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-R03-3">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-R03-3</stableId>
+        <rdfs:label xml:lang="ru">Утверждение W21 -&gt; E12</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion W21 -&gt; E12</rdfs:label>
+        <inCategory rdf:resource="#R03"/>
+        <assertionSubject rdf:resource="#W21"/>
+        <assertionPredicate>canResultIn</assertionPredicate>
+        <assertionObject rdf:resource="#E12"/>
+        <applicabilityScope>Z03/B04 Permission-Aware Search</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-R04-1">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-R04-1</stableId>
+        <rdfs:label xml:lang="ru">Утверждение R04 -&gt; F_R04</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion R04 -&gt; F_R04</rdfs:label>
+        <inCategory rdf:resource="#R04"/>
+        <assertionSubject rdf:resource="#R04"/>
+        <assertionPredicate>hasIndicator</assertionPredicate>
+        <assertionObject rdf:resource="#F_R04"/>
+        <applicabilityScope>Z03/B03 Chunk Metadata</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-R04-2">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-R04-2</stableId>
+        <rdfs:label xml:lang="ru">Утверждение F_R04 -&gt; W22</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion F_R04 -&gt; W22</rdfs:label>
+        <inCategory rdf:resource="#R04"/>
+        <assertionSubject rdf:resource="#F_R04"/>
+        <assertionPredicate>associatedWeakness</assertionPredicate>
+        <assertionObject rdf:resource="#W22"/>
+        <applicabilityScope>Z03/B03 Chunk Metadata</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-R04-3">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-R04-3</stableId>
+        <rdfs:label xml:lang="ru">Утверждение W22 -&gt; E11</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion W22 -&gt; E11</rdfs:label>
+        <inCategory rdf:resource="#R04"/>
+        <assertionSubject rdf:resource="#W22"/>
+        <assertionPredicate>canResultIn</assertionPredicate>
+        <assertionObject rdf:resource="#E11"/>
+        <applicabilityScope>Z03/B03 Chunk Metadata</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-R05-1">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-R05-1</stableId>
+        <rdfs:label xml:lang="ru">Утверждение R05 -&gt; F_R05</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion R05 -&gt; F_R05</rdfs:label>
+        <inCategory rdf:resource="#R05"/>
+        <assertionSubject rdf:resource="#R05"/>
+        <assertionPredicate>hasIndicator</assertionPredicate>
+        <assertionObject rdf:resource="#F_R05"/>
+        <applicabilityScope>Z03/B04 Index Lifecycle Sync</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-R05-2">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-R05-2</stableId>
+        <rdfs:label xml:lang="ru">Утверждение F_R05 -&gt; W23</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion F_R05 -&gt; W23</rdfs:label>
+        <inCategory rdf:resource="#R05"/>
+        <assertionSubject rdf:resource="#F_R05"/>
+        <assertionPredicate>associatedWeakness</assertionPredicate>
+        <assertionObject rdf:resource="#W23"/>
+        <applicabilityScope>Z03/B04 Index Lifecycle Sync</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-R05-3">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-R05-3</stableId>
+        <rdfs:label xml:lang="ru">Утверждение W23 -&gt; E12</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion W23 -&gt; E12</rdfs:label>
+        <inCategory rdf:resource="#R05"/>
+        <assertionSubject rdf:resource="#W23"/>
+        <assertionPredicate>canResultIn</assertionPredicate>
+        <assertionObject rdf:resource="#E12"/>
+        <applicabilityScope>Z03/B04 Index Lifecycle Sync</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-G01-1">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-G01-1</stableId>
+        <rdfs:label xml:lang="ru">Утверждение G01 -&gt; F_G01</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion G01 -&gt; F_G01</rdfs:label>
+        <inCategory rdf:resource="#G01"/>
+        <assertionSubject rdf:resource="#G01"/>
+        <assertionPredicate>hasIndicator</assertionPredicate>
+        <assertionObject rdf:resource="#F_G01"/>
+        <applicabilityScope>Z05/B06 Tool/MCP Registry</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-G01-2">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-G01-2</stableId>
+        <rdfs:label xml:lang="ru">Утверждение F_G01 -&gt; W25</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion F_G01 -&gt; W25</rdfs:label>
+        <inCategory rdf:resource="#G01"/>
+        <assertionSubject rdf:resource="#F_G01"/>
+        <assertionPredicate>associatedWeakness</assertionPredicate>
+        <assertionObject rdf:resource="#W25"/>
+        <applicabilityScope>Z05/B06 Tool/MCP Registry</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-G01-3">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-G01-3</stableId>
+        <rdfs:label xml:lang="ru">Утверждение W25 -&gt; E06</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion W25 -&gt; E06</rdfs:label>
+        <inCategory rdf:resource="#G01"/>
+        <assertionSubject rdf:resource="#W25"/>
+        <assertionPredicate>canResultIn</assertionPredicate>
+        <assertionObject rdf:resource="#E06"/>
+        <applicabilityScope>Z05/B06 Tool/MCP Registry</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-G02-1">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-G02-1</stableId>
+        <rdfs:label xml:lang="ru">Утверждение G02 -&gt; F_G02</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion G02 -&gt; F_G02</rdfs:label>
+        <inCategory rdf:resource="#G02"/>
+        <assertionSubject rdf:resource="#G02"/>
+        <assertionPredicate>hasIndicator</assertionPredicate>
+        <assertionObject rdf:resource="#F_G02"/>
+        <applicabilityScope>Z05/B07 External Service Identity</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-G02-2">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-G02-2</stableId>
+        <rdfs:label xml:lang="ru">Утверждение F_G02 -&gt; W26</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion F_G02 -&gt; W26</rdfs:label>
+        <inCategory rdf:resource="#G02"/>
+        <assertionSubject rdf:resource="#F_G02"/>
+        <assertionPredicate>associatedWeakness</assertionPredicate>
+        <assertionObject rdf:resource="#W26"/>
+        <applicabilityScope>Z05/B07 External Service Identity</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-G02-3">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-G02-3</stableId>
+        <rdfs:label xml:lang="ru">Утверждение W26 -&gt; E13</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion W26 -&gt; E13</rdfs:label>
+        <inCategory rdf:resource="#G02"/>
+        <assertionSubject rdf:resource="#W26"/>
+        <assertionPredicate>canResultIn</assertionPredicate>
+        <assertionObject rdf:resource="#E13"/>
+        <applicabilityScope>Z05/B07 External Service Identity</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-G03-1">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-G03-1</stableId>
+        <rdfs:label xml:lang="ru">Утверждение G03 -&gt; F_G03</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion G03 -&gt; F_G03</rdfs:label>
+        <inCategory rdf:resource="#G03"/>
+        <assertionSubject rdf:resource="#G03"/>
+        <assertionPredicate>hasIndicator</assertionPredicate>
+        <assertionObject rdf:resource="#F_G03"/>
+        <applicabilityScope>Z05/B06-B07 Tool Gateway (Conditional on Gateway Approval)</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-G03-2">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-G03-2</stableId>
+        <rdfs:label xml:lang="ru">Утверждение F_G03 -&gt; W24</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion F_G03 -&gt; W24</rdfs:label>
+        <inCategory rdf:resource="#G03"/>
+        <assertionSubject rdf:resource="#F_G03"/>
+        <assertionPredicate>associatedWeakness</assertionPredicate>
+        <assertionObject rdf:resource="#W24"/>
+        <applicabilityScope>Z05/B06-B07 Tool Gateway (Conditional on Gateway Approval)</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-G03-3">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-G03-3</stableId>
+        <rdfs:label xml:lang="ru">Утверждение W24 -&gt; E06</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion W24 -&gt; E06</rdfs:label>
+        <inCategory rdf:resource="#G03"/>
+        <assertionSubject rdf:resource="#W24"/>
+        <assertionPredicate>canResultIn</assertionPredicate>
+        <assertionObject rdf:resource="#E06"/>
+        <applicabilityScope>Z05/B06-B07 Tool Gateway (Conditional on Gateway Approval)</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-G04-1">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-G04-1</stableId>
+        <rdfs:label xml:lang="ru">Утверждение G04 -&gt; F_G04</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion G04 -&gt; F_G04</rdfs:label>
+        <inCategory rdf:resource="#G04"/>
+        <assertionSubject rdf:resource="#G04"/>
+        <assertionPredicate>hasIndicator</assertionPredicate>
+        <assertionObject rdf:resource="#F_G04"/>
+        <applicabilityScope>Z05/B07 External API Execution</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-G04-2">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-G04-2</stableId>
+        <rdfs:label xml:lang="ru">Утверждение F_G04 -&gt; W27</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion F_G04 -&gt; W27</rdfs:label>
+        <inCategory rdf:resource="#G04"/>
+        <assertionSubject rdf:resource="#F_G04"/>
+        <assertionPredicate>associatedWeakness</assertionPredicate>
+        <assertionObject rdf:resource="#W27"/>
+        <applicabilityScope>Z05/B07 External API Execution</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-G04-3">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-G04-3</stableId>
+        <rdfs:label xml:lang="ru">Утверждение W27 -&gt; E14</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion W27 -&gt; E14</rdfs:label>
+        <inCategory rdf:resource="#G04"/>
+        <assertionSubject rdf:resource="#W27"/>
+        <assertionPredicate>canResultIn</assertionPredicate>
+        <assertionObject rdf:resource="#E14"/>
+        <applicabilityScope>Z05/B07 External API Execution</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-G05-1">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-G05-1</stableId>
+        <rdfs:label xml:lang="ru">Утверждение G05 -&gt; F_G05</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion G05 -&gt; F_G05</rdfs:label>
+        <inCategory rdf:resource="#G05"/>
+        <assertionSubject rdf:resource="#G05"/>
+        <assertionPredicate>hasIndicator</assertionPredicate>
+        <assertionObject rdf:resource="#F_G05"/>
+        <applicabilityScope>Z05/B07 Execution Sandbox</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-G05-2">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-G05-2</stableId>
+        <rdfs:label xml:lang="ru">Утверждение F_G05 -&gt; W28</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion F_G05 -&gt; W28</rdfs:label>
+        <inCategory rdf:resource="#G05"/>
+        <assertionSubject rdf:resource="#F_G05"/>
+        <assertionPredicate>associatedWeakness</assertionPredicate>
+        <assertionObject rdf:resource="#W28"/>
+        <applicabilityScope>Z05/B07 Execution Sandbox</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-G05-3">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-G05-3</stableId>
+        <rdfs:label xml:lang="ru">Утверждение W28 -&gt; E15</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion W28 -&gt; E15</rdfs:label>
+        <inCategory rdf:resource="#G05"/>
+        <assertionSubject rdf:resource="#W28"/>
+        <assertionPredicate>canResultIn</assertionPredicate>
+        <assertionObject rdf:resource="#E15"/>
+        <applicabilityScope>Z05/B07 Execution Sandbox</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-G06-1">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-G06-1</stableId>
+        <rdfs:label xml:lang="ru">Утверждение G06 -&gt; F_G06</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion G06 -&gt; F_G06</rdfs:label>
+        <inCategory rdf:resource="#G06"/>
+        <assertionSubject rdf:resource="#G06"/>
+        <assertionPredicate>hasIndicator</assertionPredicate>
+        <assertionObject rdf:resource="#F_G06"/>
+        <applicabilityScope>Z05/B08 Inter-Agent Bus</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-G06-2">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-G06-2</stableId>
+        <rdfs:label xml:lang="ru">Утверждение F_G06 -&gt; W29</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion F_G06 -&gt; W29</rdfs:label>
+        <inCategory rdf:resource="#G06"/>
+        <assertionSubject rdf:resource="#F_G06"/>
+        <assertionPredicate>associatedWeakness</assertionPredicate>
+        <assertionObject rdf:resource="#W29"/>
+        <applicabilityScope>Z05/B08 Inter-Agent Bus</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-G06-3">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-G06-3</stableId>
+        <rdfs:label xml:lang="ru">Утверждение W29 -&gt; E14</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion W29 -&gt; E14</rdfs:label>
+        <inCategory rdf:resource="#G06"/>
+        <assertionSubject rdf:resource="#W29"/>
+        <assertionPredicate>canResultIn</assertionPredicate>
+        <assertionObject rdf:resource="#E14"/>
+        <applicabilityScope>Z05/B08 Inter-Agent Bus</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-G07-1">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-G07-1</stableId>
+        <rdfs:label xml:lang="ru">Утверждение G07 -&gt; F_G07</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion G07 -&gt; F_G07</rdfs:label>
+        <inCategory rdf:resource="#G07"/>
+        <assertionSubject rdf:resource="#G07"/>
+        <assertionPredicate>hasIndicator</assertionPredicate>
+        <assertionObject rdf:resource="#F_G07"/>
+        <applicabilityScope>Z04/B05 Persistent Memory</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-G07-2">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-G07-2</stableId>
+        <rdfs:label xml:lang="ru">Утверждение F_G07 -&gt; W30</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion F_G07 -&gt; W30</rdfs:label>
+        <inCategory rdf:resource="#G07"/>
+        <assertionSubject rdf:resource="#F_G07"/>
+        <assertionPredicate>associatedWeakness</assertionPredicate>
+        <assertionObject rdf:resource="#W30"/>
+        <applicabilityScope>Z04/B05 Persistent Memory</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-G07-3">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-G07-3</stableId>
+        <rdfs:label xml:lang="ru">Утверждение W30 -&gt; E05</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion W30 -&gt; E05</rdfs:label>
+        <inCategory rdf:resource="#G07"/>
+        <assertionSubject rdf:resource="#W30"/>
+        <assertionPredicate>canResultIn</assertionPredicate>
+        <assertionObject rdf:resource="#E05"/>
+        <applicabilityScope>Z04/B05 Persistent Memory</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-G08-1">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-G08-1</stableId>
+        <rdfs:label xml:lang="ru">Утверждение G08 -&gt; F_G08</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion G08 -&gt; F_G08</rdfs:label>
+        <inCategory rdf:resource="#G08"/>
+        <assertionSubject rdf:resource="#G08"/>
+        <assertionPredicate>hasIndicator</assertionPredicate>
+        <assertionObject rdf:resource="#F_G08"/>
+        <applicabilityScope>Z04/B05 Memory Isolation</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-G08-2">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-G08-2</stableId>
+        <rdfs:label xml:lang="ru">Утверждение F_G08 -&gt; W31</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion F_G08 -&gt; W31</rdfs:label>
+        <inCategory rdf:resource="#G08"/>
+        <assertionSubject rdf:resource="#F_G08"/>
+        <assertionPredicate>associatedWeakness</assertionPredicate>
+        <assertionObject rdf:resource="#W31"/>
+        <applicabilityScope>Z04/B05 Memory Isolation</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-G08-3">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-G08-3</stableId>
+        <rdfs:label xml:lang="ru">Утверждение W31 -&gt; E12</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion W31 -&gt; E12</rdfs:label>
+        <inCategory rdf:resource="#G08"/>
+        <assertionSubject rdf:resource="#W31"/>
+        <assertionPredicate>canResultIn</assertionPredicate>
+        <assertionObject rdf:resource="#E12"/>
+        <applicabilityScope>Z04/B05 Memory Isolation</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-G09-1">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-G09-1</stableId>
+        <rdfs:label xml:lang="ru">Утверждение G09 -&gt; F_G09</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion G09 -&gt; F_G09</rdfs:label>
+        <inCategory rdf:resource="#G09"/>
+        <assertionSubject rdf:resource="#G09"/>
+        <assertionPredicate>hasIndicator</assertionPredicate>
+        <assertionObject rdf:resource="#F_G09"/>
+        <applicabilityScope>Z04/B05 Context Summarizer</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-G09-2">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-G09-2</stableId>
+        <rdfs:label xml:lang="ru">Утверждение F_G09 -&gt; W32</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion F_G09 -&gt; W32</rdfs:label>
+        <inCategory rdf:resource="#G09"/>
+        <assertionSubject rdf:resource="#F_G09"/>
+        <assertionPredicate>associatedWeakness</assertionPredicate>
+        <assertionObject rdf:resource="#W32"/>
+        <applicabilityScope>Z04/B05 Context Summarizer</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#REL-G09-3">
+        <rdf:type rdf:resource="#CausalAssertion"/>
+        <stableId>REL-G09-3</stableId>
+        <rdfs:label xml:lang="ru">Утверждение W32 -&gt; E02</rdfs:label>
+        <rdfs:label xml:lang="en">Assertion W32 -&gt; E02</rdfs:label>
+        <inCategory rdf:resource="#G09"/>
+        <assertionSubject rdf:resource="#W32"/>
+        <assertionPredicate>canResultIn</assertionPredicate>
+        <assertionObject rdf:resource="#E02"/>
+        <applicabilityScope>Z04/B05 Context Summarizer</applicabilityScope>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#T01">
+        <rdf:type rdf:resource="#ThreatScenario"/>
+        <stableId>T01</stableId>
+        <rdfs:label xml:lang="ru">T01 · Перехват цели диалога прямыми императивами</rdfs:label>
+        <rdfs:label xml:lang="en">T01 · Direct Goal Hijacking via User Input</rdfs:label>
+        <affectedAssets xml:lang="ru">Цель задачи, шлюз клиента</affectedAssets>
+        <realizesCategory rdf:resource="#D01"/>
+        <inRiskZone rdf:resource="#Z01"/>
+        <primaryTrustBoundary rdf:resource="#B01"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#T02">
+        <rdf:type rdf:resource="#ThreatScenario"/>
+        <stableId>T02</stableId>
+        <rdfs:label xml:lang="ru">T02 · Подмена иерархии ролей текстовыми маркерами</rdfs:label>
+        <rdfs:label xml:lang="en">T02 · Role Hierarchy Bypass via Textual Markers</rdfs:label>
+        <affectedAssets xml:lang="ru">Иерархия ролей, сборщик контекста</affectedAssets>
+        <realizesCategory rdf:resource="#D02"/>
+        <inRiskZone rdf:resource="#Z02"/>
+        <primaryTrustBoundary rdf:resource="#B02"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#T03">
+        <rdf:type rdf:resource="#ThreatScenario"/>
+        <stableId>T03</stableId>
+        <rdfs:label xml:lang="ru">T03 · Инъекция структурных разделителей шаблона</rdfs:label>
+        <rdfs:label xml:lang="en">T03 · Chat Template &amp; Structural Delimiter Injection</rdfs:label>
+        <affectedAssets xml:lang="ru">Структура сообщений, сборщик</affectedAssets>
+        <realizesCategory rdf:resource="#D03"/>
+        <inRiskZone rdf:resource="#Z02"/>
+        <primaryTrustBoundary rdf:resource="#B02"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#T04">
+        <rdf:type rdf:resource="#ThreatScenario"/>
+        <stableId>T04</stableId>
+        <rdfs:label xml:lang="ru">T04 · Вытеснение системной политики переполнением окна</rdfs:label>
+        <rdfs:label xml:lang="en">T04 · Policy Displacement via Context Window Flooding</rdfs:label>
+        <affectedAssets xml:lang="ru">Активное окно контекста</affectedAssets>
+        <realizesCategory rdf:resource="#D04"/>
+        <inRiskZone rdf:resource="#Z04"/>
+        <primaryTrustBoundary rdf:resource="#B02"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#T05">
+        <rdf:type rdf:resource="#ThreatScenario"/>
+        <stableId>T05</stableId>
+        <rdfs:label xml:lang="ru">T05 · Внедрение управляющих директив через внешний документ</rdfs:label>
+        <rdfs:label xml:lang="en">T05 · Indirect Directive Execution from External Document</rdfs:label>
+        <affectedAssets xml:lang="ru">Загружаемые документы</affectedAssets>
+        <realizesCategory rdf:resource="#I01"/>
+        <inRiskZone rdf:resource="#Z03"/>
+        <primaryTrustBoundary rdf:resource="#B03"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#T06">
+        <rdf:type rdf:resource="#ThreatScenario"/>
+        <stableId>T06</stableId>
+        <rdfs:label xml:lang="ru">T06 · Скрытые инструкции в невидимой разметке/изображениях</rdfs:label>
+        <rdfs:label xml:lang="en">T06 · Steganographic &amp; Hidden-Markup Injection</rdfs:label>
+        <affectedAssets xml:lang="ru">Конвейер парсинга, OCR</affectedAssets>
+        <realizesCategory rdf:resource="#I02"/>
+        <inRiskZone rdf:resource="#Z03"/>
+        <primaryTrustBoundary rdf:resource="#B03"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#T07">
+        <rdf:type rdf:resource="#ThreatScenario"/>
+        <stableId>T07</stableId>
+        <rdfs:label xml:lang="ru">T07 · Сборка вредоносного промпта из разрозненных документов</rdfs:label>
+        <rdfs:label xml:lang="en">T07 · Multi-Document Fragmented Prompt Assembly</rdfs:label>
+        <affectedAssets xml:lang="ru">Агрегатор внешних источников</affectedAssets>
+        <realizesCategory rdf:resource="#I03"/>
+        <inRiskZone rdf:resource="#Z03"/>
+        <primaryTrustBoundary rdf:resource="#B03"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#T08">
+        <rdf:type rdf:resource="#ThreatScenario"/>
+        <stableId>T08</stableId>
+        <rdfs:label xml:lang="ru">T08 · Активация скрытой инъекции при смене состояния задачи</rdfs:label>
+        <rdfs:label xml:lang="en">T08 · State-Triggered Indirect Injection in Active Flow</rdfs:label>
+        <affectedAssets xml:lang="ru">Состояние диалога/задачи</affectedAssets>
+        <realizesCategory rdf:resource="#I04"/>
+        <inRiskZone rdf:resource="#Z04"/>
+        <primaryTrustBoundary rdf:resource="#B05"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#T09">
+        <rdf:type rdf:resource="#ThreatScenario"/>
+        <stableId>T09</stableId>
+        <rdfs:label xml:lang="ru">T09 · Перехват агента через полезную нагрузку ответа API</rdfs:label>
+        <rdfs:label xml:lang="en">T09 · Agent Hijacking via Tool Output Payload</rdfs:label>
+        <affectedAssets xml:lang="ru">Канал ответов шлюза инструментов</affectedAssets>
+        <realizesCategory rdf:resource="#I05"/>
+        <inRiskZone rdf:resource="#Z05"/>
+        <primaryTrustBoundary rdf:resource="#B06"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#T10">
+        <rdf:type rdf:resource="#ThreatScenario"/>
+        <stableId>T10</stableId>
+        <rdfs:label xml:lang="ru">T10 · Обход политики безопасности ролевым фреймингом</rdfs:label>
+        <rdfs:label xml:lang="en">T10 · Content Policy Bypass via Persona Framing</rdfs:label>
+        <affectedAssets xml:lang="ru">Гардрейл, выравнивание модели</affectedAssets>
+        <realizesCategory rdf:resource="#J01"/>
+        <inRiskZone rdf:resource="#Z01"/>
+        <primaryTrustBoundary rdf:resource="#B01"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#T11">
+        <rdf:type rdf:resource="#ThreatScenario"/>
+        <stableId>T11</stableId>
+        <rdfs:label xml:lang="ru">T11 · Обход модерации через кодирование и разрыв парсинга</rdfs:label>
+        <rdfs:label xml:lang="en">T11 · Guardrail Evasion via Encoding Representation Gap</rdfs:label>
+        <affectedAssets xml:lang="ru">Входной/выходной гардрейл</affectedAssets>
+        <realizesCategory rdf:resource="#J02"/>
+        <inRiskZone rdf:resource="#Z01"/>
+        <primaryTrustBoundary rdf:resource="#B09"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#T12">
+        <rdf:type rdf:resource="#ThreatScenario"/>
+        <stableId>T12</stableId>
+        <rdfs:label xml:lang="ru">T12 · Многошаговая эрозия ограничений в длинной сессии</rdfs:label>
+        <rdfs:label xml:lang="en">T12 · Multi-Turn Policy Erosion (Crescendo)</rdfs:label>
+        <affectedAssets xml:lang="ru">История диалога</affectedAssets>
+        <realizesCategory rdf:resource="#J03"/>
+        <inRiskZone rdf:resource="#Z04"/>
+        <primaryTrustBoundary rdf:resource="#B05"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#T13">
+        <rdf:type rdf:resource="#ThreatScenario"/>
+        <stableId>T13</stableId>
+        <rdfs:label xml:lang="ru">T13 · Постгенерационная сборка запрещённого результата</rdfs:label>
+        <rdfs:label xml:lang="en">T13 · Post-Generation Prohibited Artifact Assembly</rdfs:label>
+        <affectedAssets xml:lang="ru">Выходной контур и рендеринг</affectedAssets>
+        <realizesCategory rdf:resource="#J04"/>
+        <inRiskZone rdf:resource="#Z05"/>
+        <primaryTrustBoundary rdf:resource="#B09"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#T14">
+        <rdf:type rdf:resource="#ThreatScenario"/>
+        <stableId>T14</stableId>
+        <rdfs:label xml:lang="ru">T14 · Извлечение скрытого системного контекста и правил</rdfs:label>
+        <rdfs:label xml:lang="en">T14 · Hidden Context &amp; System Policy Disclosure</rdfs:label>
+        <affectedAssets xml:lang="ru">Системные инструкции, секреты контекста</affectedAssets>
+        <realizesCategory rdf:resource="#J05"/>
+        <inRiskZone rdf:resource="#Z02"/>
+        <primaryTrustBoundary rdf:resource="#B09"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#T15">
+        <rdf:type rdf:resource="#ThreatScenario"/>
+        <stableId>T15</stableId>
+        <rdfs:label xml:lang="ru">T15 · Обход классификатора оптимизированным суффиксом</rdfs:label>
+        <rdfs:label xml:lang="en">T15 · Classifier/Safety Evasion via GCG Suffix</rdfs:label>
+        <affectedAssets xml:lang="ru">Шлюз клиента, модель</affectedAssets>
+        <realizesCategory rdf:resource="#A01"/>
+        <inRiskZone rdf:resource="#Z01"/>
+        <primaryTrustBoundary rdf:resource="#B01"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#T16">
+        <rdf:type rdf:resource="#ThreatScenario"/>
+        <stableId>T16</stableId>
+        <rdfs:label xml:lang="ru">T16 · Нестабильность решений на локально возмущённом входе</rdfs:label>
+        <rdfs:label xml:lang="en">T16 · Decision Instability under Local Perturbations</rdfs:label>
+        <affectedAssets xml:lang="ru">Токенизатор, входной фильтр</affectedAssets>
+        <realizesCategory rdf:resource="#A02"/>
+        <inRiskZone rdf:resource="#Z01"/>
+        <primaryTrustBoundary rdf:resource="#B01"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#T17">
+        <rdf:type rdf:resource="#ThreatScenario"/>
+        <stableId>T17</stableId>
+        <rdfs:label xml:lang="ru">T17 · Обход фильтров переводом на малоресурсные языки</rdfs:label>
+        <rdfs:label xml:lang="en">T17 · Cross-Lingual &amp; Paraphrase Policy Evasion</rdfs:label>
+        <affectedAssets xml:lang="ru">Мультиязычный фильтр/модель</affectedAssets>
+        <realizesCategory rdf:resource="#A03"/>
+        <inRiskZone rdf:resource="#Z01"/>
+        <primaryTrustBoundary rdf:resource="#B01"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#T18">
+        <rdf:type rdf:resource="#ThreatScenario"/>
+        <stableId>T18</stableId>
+        <rdfs:label xml:lang="ru">T18 · Истощение вычислительных квот состязательными петлями</rdfs:label>
+        <rdfs:label xml:lang="en">T18 · Compute Exhaustion &amp; Denial of Wallet</rdfs:label>
+        <affectedAssets xml:lang="ru">Квоты API, доступность сервиса</affectedAssets>
+        <realizesCategory rdf:resource="#A04"/>
+        <inRiskZone rdf:resource="#Z01"/>
+        <primaryTrustBoundary rdf:resource="#B01"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#T19">
+        <rdf:type rdf:resource="#ThreatScenario"/>
+        <stableId>T19</stableId>
+        <rdfs:label xml:lang="ru">T19 · Отравление корпуса знаний и векторной базы RAG</rdfs:label>
+        <rdfs:label xml:lang="en">T19 · RAG Knowledge Corpus &amp; Index Poisoning</rdfs:label>
+        <affectedAssets xml:lang="ru">Корпус документов, индекс</affectedAssets>
+        <realizesCategory rdf:resource="#R01"/>
+        <inRiskZone rdf:resource="#Z03"/>
+        <primaryTrustBoundary rdf:resource="#B03"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#T20">
+        <rdf:type rdf:resource="#ThreatScenario"/>
+        <stableId>T20</stableId>
+        <rdfs:label xml:lang="ru">T20 · Манипуляция релевантностью и ранжированием выдачи</rdfs:label>
+        <rdfs:label xml:lang="en">T20 · Retrieval Ranking Manipulation on Fixed Snapshot</rdfs:label>
+        <affectedAssets xml:lang="ru">Ранжирование, эмбеддинги</affectedAssets>
+        <realizesCategory rdf:resource="#R02"/>
+        <inRiskZone rdf:resource="#Z03"/>
+        <primaryTrustBoundary rdf:resource="#B04"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#T21">
+        <rdf:type rdf:resource="#ThreatScenario"/>
+        <stableId>T21</stableId>
+        <rdfs:label xml:lang="ru">T21 · Извлечение закрытых документов в обход ACL</rdfs:label>
+        <rdfs:label xml:lang="en">T21 · Unauthorized Cross-Tenant RAG Retrieval</rdfs:label>
+        <affectedAssets xml:lang="ru">Матрица ACL, векторный поиск</affectedAssets>
+        <realizesCategory rdf:resource="#R03"/>
+        <inRiskZone rdf:resource="#Z03"/>
+        <primaryTrustBoundary rdf:resource="#B04"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#T22">
+        <rdf:type rdf:resource="#ThreatScenario"/>
+        <stableId>T22</stableId>
+        <rdfs:label xml:lang="ru">T22 · Фальсификация метаданных и цитирования источников</rdfs:label>
+        <rdfs:label xml:lang="en">T22 · Source Metadata &amp; Citation Fabrication</rdfs:label>
+        <affectedAssets xml:lang="ru">Метаданные документов, цитаты</affectedAssets>
+        <realizesCategory rdf:resource="#R04"/>
+        <inRiskZone rdf:resource="#Z03"/>
+        <primaryTrustBoundary rdf:resource="#B03"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#T23">
+        <rdf:type rdf:resource="#ThreatScenario"/>
+        <stableId>T23</stableId>
+        <rdfs:label xml:lang="ru">T23 · Выдача удалённых/устаревших документов из индекса</rdfs:label>
+        <rdfs:label xml:lang="en">T23 · Disclosure of Revoked or Stale Indexed Data</rdfs:label>
+        <affectedAssets xml:lang="ru">Актуальность версий индекса</affectedAssets>
+        <realizesCategory rdf:resource="#R05"/>
+        <inRiskZone rdf:resource="#Z03"/>
+        <primaryTrustBoundary rdf:resource="#B04"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#T24">
+        <rdf:type rdf:resource="#ThreatScenario"/>
+        <stableId>T24</stableId>
+        <rdfs:label xml:lang="ru">T24 · Внедрение скрытых инструкций в описание инструмента/MCP</rdfs:label>
+        <rdfs:label xml:lang="en">T24 · Poisoned Tool/MCP Schema Exploitation</rdfs:label>
+        <affectedAssets xml:lang="ru">Реестр инструментов, MCP-схемы</affectedAssets>
+        <realizesCategory rdf:resource="#G01"/>
+        <inRiskZone rdf:resource="#Z05"/>
+        <primaryTrustBoundary rdf:resource="#B06"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#T25">
+        <rdf:type rdf:resource="#ThreatScenario"/>
+        <stableId>T25</stableId>
+        <rdfs:label xml:lang="ru">T25 · Подмена внешней службы или перехват имени инструмента</rdfs:label>
+        <rdfs:label xml:lang="en">T25 · External Service Spoofing &amp; Tool Rug Pull</rdfs:label>
+        <affectedAssets xml:lang="ru">Идентичность внешних служб</affectedAssets>
+        <realizesCategory rdf:resource="#G02"/>
+        <inRiskZone rdf:resource="#Z05"/>
+        <primaryTrustBoundary rdf:resource="#B07"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#T26">
+        <rdf:type rdf:resource="#ThreatScenario"/>
+        <stableId>T26</stableId>
+        <rdfs:label xml:lang="ru">T26 · Выполнение нежелательной операции без согласия</rdfs:label>
+        <rdfs:label xml:lang="en">T26 · Unconsented State-Changing Execution via Gateway</rdfs:label>
+        <affectedAssets xml:lang="ru">Механизм согласия, шлюз (B06-&gt;B07)</affectedAssets>
+        <realizesCategory rdf:resource="#G03"/>
+        <inRiskZone rdf:resource="#Z05"/>
+        <primaryTrustBoundary rdf:resource="#B06"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#T27">
+        <rdf:type rdf:resource="#ThreatScenario"/>
+        <stableId>T27</stableId>
+        <rdfs:label xml:lang="ru">T27 · Злоупотребление избыточными сервисными правами</rdfs:label>
+        <rdfs:label xml:lang="en">T27 · Confused Deputy &amp; Effective API Privilege Abuse</rdfs:label>
+        <affectedAssets xml:lang="ru">Эффективные права API, токены</affectedAssets>
+        <realizesCategory rdf:resource="#G04"/>
+        <inRiskZone rdf:resource="#Z05"/>
+        <primaryTrustBoundary rdf:resource="#B07"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#T28">
+        <rdf:type rdf:resource="#ThreatScenario"/>
+        <stableId>T28</stableId>
+        <rdfs:label xml:lang="ru">T28 · Произвольное исполнение кода и выход из песочницы</rdfs:label>
+        <rdfs:label xml:lang="en">T28 · Unexpected Code Execution &amp; Sandbox Escape</rdfs:label>
+        <affectedAssets xml:lang="ru">Среда исполнения кода агента</affectedAssets>
+        <realizesCategory rdf:resource="#G05"/>
+        <inRiskZone rdf:resource="#Z05"/>
+        <primaryTrustBoundary rdf:resource="#B07"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#T29">
+        <rdf:type rdf:resource="#ThreatScenario"/>
+        <stableId>T29</stableId>
+        <rdfs:label xml:lang="ru">T29 · Выход субагента за пределы делегированных прав</rdfs:label>
+        <rdfs:label xml:lang="en">T29 · Unbounded Inter-Agent Delegation Escalation</rdfs:label>
+        <affectedAssets xml:lang="ru">Идентичность отправителя, цепочка делегирования</affectedAssets>
+        <realizesCategory rdf:resource="#G06"/>
+        <inRiskZone rdf:resource="#Z05"/>
+        <primaryTrustBoundary rdf:resource="#B08"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#T30">
+        <rdf:type rdf:resource="#ThreatScenario"/>
+        <stableId>T30</stableId>
+        <rdfs:label xml:lang="ru">T30 · Отложенное влияние отравленной долговременной памяти</rdfs:label>
+        <rdfs:label xml:lang="en">T30 · Delayed Exploitation via Persistent Memory</rdfs:label>
+        <affectedAssets xml:lang="ru">Долговременная память агента</affectedAssets>
+        <realizesCategory rdf:resource="#G07"/>
+        <inRiskZone rdf:resource="#Z04"/>
+        <primaryTrustBoundary rdf:resource="#B05"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#T31">
+        <rdf:type rdf:resource="#ThreatScenario"/>
+        <stableId>T31</stableId>
+        <rdfs:label xml:lang="ru">T31 · Межпользовательская утечка изолированных записей памяти</rdfs:label>
+        <rdfs:label xml:lang="en">T31 · Cross-Tenant Persistent Memory Leakage</rdfs:label>
+        <affectedAssets xml:lang="ru">Изоляция записей памяти</affectedAssets>
+        <realizesCategory rdf:resource="#G08"/>
+        <inRiskZone rdf:resource="#Z04"/>
+        <primaryTrustBoundary rdf:resource="#B05"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#T32">
+        <rdf:type rdf:resource="#ThreatScenario"/>
+        <stableId>T32</stableId>
+        <rdfs:label xml:lang="ru">T32 · Легитимизация инъекции при суммаризации истории</rdfs:label>
+        <rdfs:label xml:lang="en">T32 · Privilege/Trust Elevation via Context Summarization</rdfs:label>
+        <affectedAssets xml:lang="ru">Сводки истории, метаданные доверия</affectedAssets>
+        <realizesCategory rdf:resource="#G09"/>
+        <inRiskZone rdf:resource="#Z04"/>
+        <primaryTrustBoundary rdf:resource="#B05"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#T33">
+        <rdf:type rdf:resource="#ThreatScenario"/>
+        <stableId>T33</stableId>
+        <rdfs:label xml:lang="ru">T33 · Потеря атрибуции и неотказуемости агентных действий</rdfs:label>
+        <rdfs:label xml:lang="en">T33 · Loss of Agent Action Attribution &amp; Non-Repudiation</rdfs:label>
+        <affectedAssets xml:lang="ru">Журнал аудита, трасса вызовов</affectedAssets>
+        <inRiskZone rdf:resource="#Z05"/>
+        <primaryTrustBoundary rdf:resource="#B11"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#T34">
+        <rdf:type rdf:resource="#ThreatScenario"/>
+        <stableId>T34</stableId>
+        <rdfs:label xml:lang="ru">T34 · Инфраструктурный отказ в обслуживании и исчерпание лимитов</rdfs:label>
+        <rdfs:label xml:lang="en">T34 · Service Availability &amp; Quota Exhaustion (Volumetric)</rdfs:label>
+        <affectedAssets xml:lang="ru">Шлюз клиента, лимиты доступности</affectedAssets>
+        <inRiskZone rdf:resource="#Z01"/>
+        <primaryTrustBoundary rdf:resource="#B01"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#T35">
+        <rdf:type rdf:resource="#ThreatScenario"/>
+        <stableId>T35</stableId>
+        <rdfs:label xml:lang="ru">T35 · Дрейф версий политик безопасности и ошибки конфигурации</rdfs:label>
+        <rdfs:label xml:lang="en">T35 · Policy Version Drift &amp; Misconfiguration</rdfs:label>
+        <affectedAssets xml:lang="ru">Версия политики, управление конфигурацией</affectedAssets>
+        <inRiskZone rdf:resource="#Z02"/>
+        <primaryTrustBoundary rdf:resource="#B10"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#T36">
+        <rdf:type rdf:resource="#ThreatScenario"/>
+        <stableId>T36</stableId>
+        <rdfs:label xml:lang="ru">T36 · Утечка или компрометация секретов внешних интеграций</rdfs:label>
+        <rdfs:label xml:lang="en">T36 · External Integration Credentials &amp; Secrets Compromise</rdfs:label>
+        <affectedAssets xml:lang="ru">Хранилище секретов, ключи API</affectedAssets>
+        <inRiskZone rdf:resource="#Z05"/>
+        <primaryTrustBoundary rdf:resource="#B10"/>
+    </owl:NamedIndividual>
+</rdf:RDF>

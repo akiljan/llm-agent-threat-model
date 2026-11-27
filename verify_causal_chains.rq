@@ -1,0 +1,16 @@
+PREFIX : <https://sec-ontology.org/llm-agent-attacks#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# Извлечение всех 32 полных причинных цепочек без смешения через общие слабости (например, W10)
+SELECT ?catId ?catLabelRu ?indId ?weakId ?effId ?scope
+WHERE {
+  ?a1 a :CausalAssertion ; :inCategory ?cat ; :assertionSubject ?cat  ; :assertionPredicate "hasIndicator"       ; :assertionObject ?ind .
+  ?a2 a :CausalAssertion ; :inCategory ?cat ; :assertionSubject ?ind  ; :assertionPredicate "associatedWeakness" ; :assertionObject ?weak .
+  ?a3 a :CausalAssertion ; :inCategory ?cat ; :assertionSubject ?weak ; :assertionPredicate "canResultIn"        ; :assertionObject ?eff ; :applicabilityScope ?scope .
+  ?cat  :stableId ?catId ; rdfs:label ?catLabelRu .
+  FILTER(LANG(?catLabelRu) = "ru")
+  ?ind  :stableId ?indId .
+  ?weak :stableId ?weakId .
+  ?eff  :stableId ?effId .
+}
+ORDER BY ?catId
